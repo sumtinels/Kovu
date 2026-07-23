@@ -29,7 +29,14 @@ export async function performCheckIn(
   const startingProgress = await getUserProgress();
 
   const checkInResult = await checkInHabit(habitId, date, startingProgress.streakFreezes);
-  const { habit, freezeConsumed, freezesRemaining } = checkInResult;
+  const { habit, freezeConsumed, freezesRemaining, alreadyCheckedIn } = checkInResult;
+
+  if (alreadyCheckedIn) {
+    // Idempotent no-op: this habit was already checked in for `date`, so
+    // points/milestones were already evaluated on the first call. Return
+    // the current state as-is rather than awarding anything a second time.
+    return { habit, newlyAwardedBadges: [], progress: startingProgress };
+  }
 
   const habitsById = await loadAllHabitsById();
   habitsById[habit.id] = habit;

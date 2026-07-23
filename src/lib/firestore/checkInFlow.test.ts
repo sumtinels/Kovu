@@ -60,4 +60,26 @@ describe("performCheckIn", () => {
 
     expect(second.newlyAwardedBadges).toHaveLength(0);
   });
+
+  it("does not double-award points when checking in the same habit twice on the same date", async () => {
+    const habit = await createHabit({
+      categoryId: "health",
+      name: "Walk",
+      kind: "positive",
+      pointValue: 5,
+      reminderTime: null,
+    });
+
+    const first = await performCheckIn(habit.id, "2026-07-23");
+    const second = await performCheckIn(habit.id, "2026-07-23");
+
+    // The second check-in on the same date must be a no-op: no additional
+    // points awarded beyond what the first check-in already granted.
+    expect(second.progress.totalPoints).toBe(first.progress.totalPoints);
+    expect(second.progress.pointsByCategory.health).toBe(
+      first.progress.pointsByCategory.health
+    );
+    expect(second.habit.currentStreak).toBe(1);
+    expect(second.newlyAwardedBadges).toHaveLength(0);
+  });
 });

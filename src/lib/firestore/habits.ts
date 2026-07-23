@@ -44,6 +44,12 @@ export interface CheckInHabitResult {
   habit: Habit;
   freezeConsumed: boolean;
   freezesRemaining: number;
+  /**
+   * True when this habit already had a check-in for `date` before this call
+   * — the call was a no-op (no new checkIns doc, no streak recompute). Used
+   * by callers (e.g. performCheckIn) to skip re-awarding points/milestones.
+   */
+  alreadyCheckedIn: boolean;
 }
 
 export async function checkInHabit(
@@ -56,6 +62,26 @@ export async function checkInHabit(
   const habitSnap = await getDoc(habitRef);
   if (!habitSnap.exists()) throw new Error(`Habit ${habitId} not found`);
   const habit = habitSnap.data() as Habit;
+
+  const existingForTodaySnap = await getDocs(
+    query(
+      collection(db, CHECKINS_COLLECTION),
+      where("habitId", "==", habitId),
+      where("date", "==", date)
+    )
+  );
+
+  if (!existingForTodaySnap.empty) {
+    // Idempotent no-op: already checked in for this date. Don't create a
+    // duplicate checkIns doc, don't recompute the streak, and let the
+    // caller know so it can skip awarding points/milestones again.
+    return {
+      habit,
+      freezeConsumed: false,
+      freezesRemaining: availableFreezes,
+      alreadyCheckedIn: true,
+    };
+  }
 
   const checkInRef = doc(collection(db, CHECKINS_COLLECTION));
   const checkIn: HabitCheckIn = { id: checkInRef.id, habitId, date, completed: true };
@@ -78,5 +104,6 @@ export async function checkInHabit(
     habit: updatedHabit,
     freezeConsumed: streakResult.freezeConsumed,
     freezesRemaining: streakResult.freezesRemaining,
+    alreadyCheckedIn: false,
   };
 }

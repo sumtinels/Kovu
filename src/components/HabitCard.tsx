@@ -3,9 +3,10 @@ import type { Habit } from "@/lib/types";
 interface HabitCardProps {
   habit: Habit;
   onCheckIn: (habitId: string) => void;
+  checkedInToday?: boolean;
 }
 
-export function HabitCard({ habit, onCheckIn }: HabitCardProps) {
+export function HabitCard({ habit, onCheckIn, checkedInToday = false }: HabitCardProps) {
   return (
     <div className="border rounded-lg p-4 flex items-center justify-between">
       <div>
@@ -16,9 +17,10 @@ export function HabitCard({ habit, onCheckIn }: HabitCardProps) {
       </div>
       <button
         onClick={() => onCheckIn(habit.id)}
-        className="bg-emerald-600 text-white rounded px-3 py-1.5 text-sm"
+        disabled={checkedInToday}
+        className="bg-emerald-600 text-white rounded px-3 py-1.5 text-sm disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
       >
-        Check in
+        {checkedInToday ? "Checked in ✓" : "Check in"}
       </button>
     </div>
   );
