@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Cloud Functions is a separate package with its own tsconfig, eslint
+    // config (Google style guide), and build pipeline — lint it via
+    // `npm --prefix functions run lint`, not the root config.
+    "functions/**",
   ]),
 ]);
 
