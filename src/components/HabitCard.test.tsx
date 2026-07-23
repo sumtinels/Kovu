@@ -1,0 +1,24 @@
+import { render, screen, fireEvent } from "@testing-library/react";
+import { HabitCard } from "./HabitCard";
+import type { Habit } from "@/lib/types";
+
+const habit: Habit = {
+  id: "h1", categoryId: "health", name: "Drink water", kind: "positive",
+  pointValue: 5, reminderTime: null, currentStreak: 3, longestStreak: 5,
+  createdAt: "2026-01-01T00:00:00.000Z",
+};
+
+describe("HabitCard", () => {
+  it("shows the habit name and current streak", () => {
+    render(<HabitCard habit={habit} onCheckIn={() => {}} />);
+    expect(screen.getByText("Drink water")).toBeInTheDocument();
+    expect(screen.getByText(/3/)).toBeInTheDocument();
+  });
+
+  it("calls onCheckIn with the habit id when the check-in button is clicked", () => {
+    const onCheckIn = jest.fn();
+    render(<HabitCard habit={habit} onCheckIn={onCheckIn} />);
+    fireEvent.click(screen.getByRole("button", { name: /check in/i }));
+    expect(onCheckIn).toHaveBeenCalledWith("h1");
+  });
+});
