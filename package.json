@@ -3,22 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "jest"
   },
   "dependencies": {
+    "@serwist/turbopack": "^9.5.12",
     "bcryptjs": "^3.0.3",
+    "esbuild": "^0.25.12",
     "firebase": "^12.16.0",
     "firebase-admin": "^14.2.0",
     "next": "16.2.11",
-    "next-pwa": "^5.6.0",
     "react": "19.2.4",
     "react-calendar-heatmap": "^1.10.0",
     "react-dom": "19.2.4",
-    "recharts": "^3.10.0"
+    "recharts": "^3.10.0",
+    "serwist": "^9.5.12"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
