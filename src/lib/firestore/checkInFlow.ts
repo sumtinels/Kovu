@@ -1,0 +1,73 @@
+import { collection, doc, getDocs, setDoc } from "firebase/firestore";
+import { getFirestoreClient } from "@/lib/firebase/client";
+import { checkInHabit } from "./habits";
+import { listMilestones, markMilestoneAchieved } from "./milestones";
+import { getUserProgress, saveUserProgress } from "./userProgress";
+import { computeMilestoneProgress } from "@/lib/gamification/milestones";
+import { applyCheckInPoints, levelForPoints } from "@/lib/gamification/points";
+import type { Badge, Habit, UserProgress } from "@/lib/types";
+
+const HABITS_COLLECTION = "habits";
+const BADGES_COLLECTION = "badges";
+const MILESTONE_BONUS_POINTS = 50;
+
+async function loadAllHabitsById(): Promise<Record<string, Habit>> {
+  const db = getFirestoreClient();
+  const snap = await getDocs(collection(db, HABITS_COLLECTION));
+  const habitsById: Record<string, Habit> = {};
+  snap.docs.forEach((d) => {
+    const habit = d.data() as Habit;
+    habitsById[habit.id] = habit;
+  });
+  return habitsById;
+}
+
+export async function performCheckIn(
+  habitId: string,
+  date: string
+): Promise<{ habit: Habit; newlyAwardedBadges: Badge[]; progress: UserProgress }> {
+  const startingProgress = await getUserProgress();
+
+  const checkInResult = await checkInHabit(habitId, date, startingProgress.streakFreezes);
+  const { habit, freezeConsumed, freezesRemaining } = checkInResult;
+
+  const habitsById = await loadAllHabitsById();
+  habitsById[habit.id] = habit;
+
+  let progress = applyCheckInPoints(startingProgress, habit.categoryId, habit.pointValue);
+  if (freezeConsumed) {
+    progress = { ...progress, streakFreezes: freezesRemaining };
+  }
+
+  const milestones = await listMilestones();
+  const db = getFirestoreClient();
+  const newlyAwardedBadges: Badge[] = [];
+
+  for (const milestone of milestones) {
+    if (milestone.achievedAt) continue;
+    const involvesThisHabit =
+      milestone.type === "overall" || milestone.habitIds.includes(habitId);
+    if (!involvesThisHabit) continue;
+
+    const milestoneProgress = computeMilestoneProgress(milestone, habitsById);
+    if (milestoneProgress.achieved) {
+      await markMilestoneAchieved(milestone.id, date);
+      const badgeRef = doc(collection(db, BADGES_COLLECTION));
+      const badge: Badge = { id: badgeRef.id, milestoneId: milestone.id, awardedAt: date };
+      await setDoc(badgeRef, badge);
+      newlyAwardedBadges.push(badge);
+      // A completed milestone banks a bonus-points reward and one streak freeze.
+      const totalPoints = progress.totalPoints + MILESTONE_BONUS_POINTS;
+      progress = {
+        ...progress,
+        totalPoints,
+        overallLevel: levelForPoints(totalPoints),
+        streakFreezes: progress.streakFreezes + 1,
+      };
+    }
+  }
+
+  await saveUserProgress(progress);
+
+  return { habit, newlyAwardedBadges, progress };
+}
