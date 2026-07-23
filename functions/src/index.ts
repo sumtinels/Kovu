@@ -27,66 +27,72 @@ function todayIsoDate(): string {
 
 // Runs every minute; fires a reminder for any habit whose reminderTime
 // matches now.
-export const sendHabitReminders = onSchedule("every 1 minutes", async () => {
-  const db = getFirestore();
-  const nowHHMM = currentHHMM();
+export const sendHabitReminders = onSchedule(
+  {schedule: "every 1 minutes", timeZone: "Asia/Kolkata"},
+  async () => {
+    const db = getFirestore();
+    const nowHHMM = currentHHMM();
 
-  const habitsSnap = await db
-    .collection("habits")
-    .where("reminderTime", "==", nowHHMM)
-    .get();
+    const habitsSnap = await db
+      .collection("habits")
+      .where("reminderTime", "==", nowHHMM)
+      .get();
 
-  if (habitsSnap.empty) return;
+    if (habitsSnap.empty) return;
 
-  const tokensSnap = await db.collection("deviceTokens").get();
-  const tokens = tokensSnap.docs.map((d) => d.id);
-  if (tokens.length === 0) return;
+    const tokensSnap = await db.collection("deviceTokens").get();
+    const tokens = tokensSnap.docs.map((d) => d.id);
+    if (tokens.length === 0) return;
 
-  for (const habitDoc of habitsSnap.docs) {
-    const habit = habitDoc.data();
-    await getMessaging().sendEachForMulticast({
-      tokens,
-      notification: {
-        title: "Habit reminder",
-        body: `Time for: ${habit.name}`,
-      },
-    });
+    for (const habitDoc of habitsSnap.docs) {
+      const habit = habitDoc.data();
+      await getMessaging().sendEachForMulticast({
+        tokens,
+        notification: {
+          title: "Habit reminder",
+          body: `Time for: ${habit.name}`,
+        },
+      });
+    }
   }
-});
+);
 
 // Runs once at 8pm server time; nudges only if habits are still outstanding
 // today.
-export const sendEndOfDayNudge = onSchedule("0 20 * * *", async () => {
-  const db = getFirestore();
-  const today = todayIsoDate();
+export const sendEndOfDayNudge = onSchedule(
+  {schedule: "0 20 * * *", timeZone: "Asia/Kolkata"},
+  async () => {
+    const db = getFirestore();
+    const today = todayIsoDate();
 
-  const checkInsQuery = db
-    .collection("checkIns")
-    .where("date", "==", today)
-    .where("completed", "==", true);
+    const checkInsQuery = db
+      .collection("checkIns")
+      .where("date", "==", today)
+      .where("completed", "==", true);
 
-  const [habitsSnap, checkInsSnap] = await Promise.all([
-    db.collection("habits").get(),
-    checkInsQuery.get(),
-  ]);
+    const [habitsSnap, checkInsSnap] = await Promise.all([
+      db.collection("habits").get(),
+      checkInsQuery.get(),
+    ]);
 
-  const checkedInHabitIds = new Set(
-    checkInsSnap.docs.map((d) => d.data().habitId),
-  );
-  const outstandingCount = habitsSnap.docs.filter(
-    (d) => !checkedInHabitIds.has(d.id),
-  ).length;
-  if (outstandingCount === 0) return;
+    const checkedInHabitIds = new Set(
+      checkInsSnap.docs.map((d) => d.data().habitId),
+    );
+    const outstandingCount = habitsSnap.docs.filter(
+      (d) => !checkedInHabitIds.has(d.id),
+    ).length;
+    if (outstandingCount === 0) return;
 
-  const tokensSnap = await db.collection("deviceTokens").get();
-  const tokens = tokensSnap.docs.map((d) => d.id);
-  if (tokens.length === 0) return;
+    const tokensSnap = await db.collection("deviceTokens").get();
+    const tokens = tokensSnap.docs.map((d) => d.id);
+    if (tokens.length === 0) return;
 
-  await getMessaging().sendEachForMulticast({
-    tokens,
-    notification: {
-      title: "A few habits are still open today",
-      body: `${outstandingCount} habit(s) left — small steps still count.`,
-    },
-  });
-});
+    await getMessaging().sendEachForMulticast({
+      tokens,
+      notification: {
+        title: "A few habits are still open today",
+        body: `${outstandingCount} habit(s) left — small steps still count.`,
+      },
+    });
+  }
+);
