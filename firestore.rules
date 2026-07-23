@@ -1,3 +1,12 @@
+// ⚠️ LOCAL EMULATOR ONLY — DO NOT DEPLOY AS-IS.
+// This ruleset allows unauthenticated read/write to every document and exists
+// only so the Firestore emulator works for local development and tests.
+// Kovu's real auth is a custom HMAC session cookie (see src/proxy.ts), not
+// Firebase Auth, so `request.auth` is never populated — a production ruleset
+// needs either a Firebase custom-auth token exchange so `request.auth.uid`
+// can be checked here, or all Firestore access routed through the Admin SDK
+// server-side (bypassing client rules) with the app's own session auth as
+// the gate instead. Resolve this before Task 14 (Firebase Hosting deploy).
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
