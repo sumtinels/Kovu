@@ -17,6 +17,7 @@ export function PixelCheckbox({ checked, onChange, label }: PixelCheckboxProps) 
       <span
         role="checkbox"
         aria-checked={checked}
+        aria-label={label}
         tabIndex={0}
         onClick={onChange}
         onKeyDown={handleKeyDown}

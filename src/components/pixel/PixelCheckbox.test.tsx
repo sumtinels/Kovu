@@ -5,7 +5,7 @@ describe("PixelCheckbox", () => {
   it("renders the label and reflects checked state via aria-checked", () => {
     render(<PixelCheckbox checked={false} onChange={() => {}} label="Book dentist" />);
     expect(screen.getByText("Book dentist")).toBeInTheDocument();
-    expect(screen.getByRole("checkbox")).toHaveAttribute("aria-checked", "false");
+    expect(screen.getByRole("checkbox", { name: "Book dentist" })).toHaveAttribute("aria-checked", "false");
   });
 
   it("calls onChange when clicked", () => {

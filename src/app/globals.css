@@ -84,7 +84,7 @@ body {
   width: 14px;
   height: 14px;
   border: 2px solid var(--kovu-navy);
-  background: #fff;
+  background: var(--kovu-bone);
   cursor: pointer;
 }
 
