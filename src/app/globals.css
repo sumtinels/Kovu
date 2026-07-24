@@ -165,3 +165,18 @@ body {
   opacity: 0.9;
   cursor: pointer;
 }
+
+.mascot-companion {
+  position: relative;
+  display: inline-block;
+}
+
+.mascot-thought-bubble {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: var(--kovu-bone);
+  padding: 3px 7px;
+  font-size: 14px;
+  z-index: 2;
+}
