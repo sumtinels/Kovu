@@ -1,3 +1,5 @@
+"use client";
+
 import { StreakCalendar } from "@/components/StreakCalendar";
 import { HabitList } from "@/components/HabitList";
 import { TaskList } from "@/components/TaskList";
