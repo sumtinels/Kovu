@@ -9,9 +9,11 @@ export function getFirestoreAdmin(): Firestore {
       ? getApps()[0]
       : initializeApp({
           credential: cert({
-            projectId: process.env.FIREBASE_ADMIN_PROJECT_ID,
-            clientEmail: process.env.FIREBASE_ADMIN_CLIENT_EMAIL,
-            privateKey: (process.env.FIREBASE_ADMIN_PRIVATE_KEY ?? "").replace(/\\n/g, "\n"),
+            // Firebase Functions rejects env var names with a FIREBASE_ prefix
+            // (reserved), so these are named ADMIN_SDK_* instead of FIREBASE_ADMIN_*.
+            projectId: process.env.ADMIN_SDK_PROJECT_ID,
+            clientEmail: process.env.ADMIN_SDK_CLIENT_EMAIL,
+            privateKey: (process.env.ADMIN_SDK_PRIVATE_KEY ?? "").replace(/\\n/g, "\n"),
           }),
         });
   }

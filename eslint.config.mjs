@@ -16,6 +16,9 @@ const eslintConfig = defineConfig([
     // config (Google style guide), and build pipeline — lint it via
     // `npm --prefix functions run lint`, not the root config.
     "functions/**",
+    // Local Firebase deploy staging directory (bundled/minified build
+    // output copied here by `firebase deploy`), already git-ignored.
+    ".firebase/**",
   ]),
 ]);
 
