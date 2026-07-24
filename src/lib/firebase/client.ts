@@ -1,4 +1,4 @@
-import { initializeApp, getApps, type FirebaseOptions } from "firebase/app";
+import { initializeApp, getApps, type FirebaseApp, type FirebaseOptions } from "firebase/app";
 import {
   initializeFirestore,
   persistentLocalCache,
@@ -19,12 +19,26 @@ const firebaseConfig: FirebaseOptions = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
+let appSingleton: FirebaseApp | null = null;
 let firestoreSingleton: Firestore | null = null;
+
+// Shared by getFirestoreClient() and ensureAnonymousAuth() (a separate module
+// — see its file comment for why firebase/auth must never be imported here).
+export function getFirebaseApp(): FirebaseApp {
+  if (!appSingleton) {
+    appSingleton = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  }
+  return appSingleton;
+}
+
+export function isEmulatorMode(): boolean {
+  return Boolean(process.env.FIRESTORE_EMULATOR_HOST);
+}
 
 export function getFirestoreClient(): Firestore {
   if (firestoreSingleton) return firestoreSingleton;
 
-  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const app = getFirebaseApp();
 
   firestoreSingleton = initializeFirestore(app, {
     localCache: persistentLocalCache({
@@ -39,31 +53,6 @@ export function getFirestoreClient(): Firestore {
   if (emulatorHost) {
     const [host, portStr] = emulatorHost.split(":");
     connectFirestoreEmulator(firestoreSingleton, host, Number(portStr));
-  } else {
-    // Production Firestore rules require request.auth != null (see
-    // firestore.prod.rules) — Kovu has no per-user identity of its own
-    // (the passcode gate in src/proxy.ts protects the pages, not the
-    // Firestore endpoint directly), so an anonymous session is the
-    // lightweight credential that satisfies the rule. Skipped against the
-    // emulator, which uses its own permissive local-only ruleset and
-    // doesn't need — and shouldn't require — a real network auth call.
-    //
-    // Dynamically imported (rather than a top-level import) so this branch
-    // — and therefore firebase/auth's module-load side effects — never
-    // executes in emulator-backed tests, which set FIRESTORE_EMULATOR_HOST
-    // and hit the `if` branch above instead.
-    import("firebase/auth")
-      .then(({ getAuth, signInAnonymously }) => {
-        const auth = getAuth(app);
-        if (!auth.currentUser) {
-          signInAnonymously(auth).catch((error) => {
-            console.error("Kovu: anonymous Firebase sign-in failed", error);
-          });
-        }
-      })
-      .catch((error) => {
-        console.error("Kovu: failed to load firebase/auth", error);
-      });
   }
 
   return firestoreSingleton;
