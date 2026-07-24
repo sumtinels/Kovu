@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import type { MascotMood, MascotStage } from "@/lib/mascot/mascotState";
 import { MascotSprite } from "./MascotSprite";
 
@@ -20,10 +20,27 @@ interface MascotCompanionProps {
 
 export function MascotCompanion({ stage, mood, size = 128 }: MascotCompanionProps) {
   const [bubbleVisible, setBubbleVisible] = useState(false);
+  const timeoutIdRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutIdRef.current) {
+        clearTimeout(timeoutIdRef.current);
+      }
+    };
+  }, []);
 
   function handleTap() {
+    // Clear any pending timeout from a previous tap
+    if (timeoutIdRef.current) {
+      clearTimeout(timeoutIdRef.current);
+    }
+
     setBubbleVisible(true);
-    window.setTimeout(() => setBubbleVisible(false), BUBBLE_VISIBLE_MS);
+    timeoutIdRef.current = window.setTimeout(() => {
+      setBubbleVisible(false);
+      timeoutIdRef.current = null;
+    }, BUBBLE_VISIBLE_MS);
   }
 
   return (
