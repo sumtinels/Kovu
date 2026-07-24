@@ -67,6 +67,36 @@ body {
   color: var(--kovu-bone);
 }
 
+.pixel-card {
+  background: var(--kovu-bone);
+  color: var(--kovu-navy);
+  padding: 12px 16px;
+}
+
+.pixel-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pixel-checkbox {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--kovu-navy);
+  background: #fff;
+  cursor: pointer;
+}
+
+.pixel-checkbox--checked {
+  background: var(--kovu-green);
+}
+
+.pixel-checkbox-label--done {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
 @keyframes paw-pop {
   0% {
     transform: scale(1);
