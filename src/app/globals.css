@@ -134,3 +134,34 @@ body {
   pointer-events: none;
   animation: confetti-burst 650ms ease-out forwards;
 }
+
+@keyframes mascot-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-3deg); }
+}
+
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes mascot-sway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(2px) rotate(2deg); }
+}
+
+.mascot-anim-energetic {
+  animation: mascot-bounce 900ms steps(3) infinite;
+  cursor: pointer;
+}
+
+.mascot-anim-content {
+  animation: mascot-bob 1800ms steps(4) infinite;
+  cursor: pointer;
+}
+
+.mascot-anim-sleepy {
+  animation: mascot-sway 3000ms steps(6) infinite;
+  opacity: 0.9;
+  cursor: pointer;
+}
