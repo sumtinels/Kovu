@@ -15,13 +15,30 @@ import { getFirebaseApp, isEmulatorMode } from "./client";
 // credential that satisfies the rule. Skipped against the emulator, which
 // uses its own permissive local-only ruleset and doesn't need a real
 // network auth call.
-export function ensureAnonymousAuth(): void {
-  if (isEmulatorMode()) return;
+let authReadyPromise: Promise<void> | null = null;
+
+// Every Firestore-reading component must await this before its first
+// read/write — otherwise it races the anonymous sign-in and can issue a
+// permission-denied request that silently leaves the UI empty (Firestore's
+// offline cache doesn't auto-retry a rejected read once auth completes).
+export function ensureAnonymousAuth(): Promise<void> {
+  if (authReadyPromise) return authReadyPromise;
+
+  if (isEmulatorMode()) {
+    authReadyPromise = Promise.resolve();
+    return authReadyPromise;
+  }
 
   const auth = getAuth(getFirebaseApp());
-  if (auth.currentUser) return;
+  if (auth.currentUser) {
+    authReadyPromise = Promise.resolve();
+    return authReadyPromise;
+  }
 
-  signInAnonymously(auth).catch((error) => {
-    console.error("Kovu: anonymous Firebase sign-in failed", error);
-  });
+  authReadyPromise = signInAnonymously(auth)
+    .then(() => undefined)
+    .catch((error) => {
+      console.error("Kovu: anonymous Firebase sign-in failed", error);
+    });
+  return authReadyPromise;
 }

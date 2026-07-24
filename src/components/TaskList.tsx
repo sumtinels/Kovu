@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
+import { ensureAnonymousAuth } from "@/lib/firebase/ensureAnonymousAuth";
 import { toggleTaskDone } from "@/lib/firestore/tasks";
 import type { TaskItem } from "@/lib/types";
 
@@ -17,6 +18,7 @@ export function TaskList() {
 
   useEffect(() => {
     (async () => {
+      await ensureAnonymousAuth();
       await reload();
     })();
   }, []);

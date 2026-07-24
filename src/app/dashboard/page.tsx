@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
+import { ensureAnonymousAuth } from "@/lib/firebase/ensureAnonymousAuth";
 import { HeatmapGrid } from "@/components/HeatmapGrid";
 import { MilestoneProgressBar } from "@/components/MilestoneProgressBar";
 import { PointsTrendChart, type DailyPoints } from "@/components/PointsTrendChart";
@@ -16,6 +17,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     async function load() {
+      await ensureAnonymousAuth();
       const db = getFirestoreClient();
       const [checkInsSnap, milestonesSnap, habitsSnap] = await Promise.all([
         getDocs(collection(db, "checkIns")),

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
+import { ensureAnonymousAuth } from "@/lib/firebase/ensureAnonymousAuth";
 import { performCheckIn } from "@/lib/firestore/checkInFlow";
 import { HabitCard } from "./HabitCard";
 import type { Habit, HabitCheckIn } from "@/lib/types";
@@ -30,6 +31,7 @@ export function HabitList() {
 
   useEffect(() => {
     (async () => {
+      await ensureAnonymousAuth();
       await reload();
     })();
   }, []);
