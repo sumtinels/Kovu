@@ -1,4 +1,10 @@
 {
+  "hosting": {
+    "source": ".",
+    "frameworksBackend": {
+      "region": "asia-south1"
+    }
+  },
   "firestore": {
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
