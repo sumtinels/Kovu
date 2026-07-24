@@ -20,7 +20,9 @@ interface Particle {
 function makeParticles(count = 10): Particle[] {
   return Array.from({ length: count }, (_, i) => {
     const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-    const distance = 22 + Math.random() * 18;
+    // Must clear the button's own radius (~23px) before the burst midpoint,
+    // or the opaque circle paints over the particles for their whole flight.
+    const distance = 32 + Math.random() * 22;
     return {
       id: i,
       color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
@@ -52,7 +54,7 @@ export function PawCheckButton({ checked, onCheckIn, onCheckOut }: PawCheckButto
       {particles.map((p) => (
         <span
           key={p.id}
-          className="confetti-particle"
+          className="confetti-particle z-10"
           style={{ backgroundColor: p.color, "--tx": `${p.tx}px`, "--ty": `${p.ty}px` } as React.CSSProperties}
         />
       ))}
@@ -64,7 +66,7 @@ export function PawCheckButton({ checked, onCheckIn, onCheckOut }: PawCheckButto
         onPointerUp={() => setPressed(false)}
         onPointerLeave={() => setPressed(false)}
         onClick={handleClick}
-        className={`rounded-full p-2.5 transition-transform duration-150 ease-out ${
+        className={`relative z-0 rounded-full p-2.5 transition-transform duration-150 ease-out ${
           pressed ? "scale-75" : "scale-100"
         } ${popping ? "paw-pop" : ""} ${
           checked ? "bg-emerald-600" : "bg-gray-700 hover:bg-gray-600"

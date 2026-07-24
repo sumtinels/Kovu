@@ -37,14 +37,31 @@ export function HabitList() {
     // Defensive UI guard — the backend's checkInHabit idempotency check is
     // the real protection, but avoid firing an unnecessary no-op call too.
     if (checkedInTodayIds.has(habitId)) return;
-    await performCheckIn(habitId, getCurrentAppDate());
-    await reload();
+    // Optimistic: flip the button instantly rather than waiting on the
+    // Firestore round-trip, so the press/pop/confetti animation and the
+    // color change happen together. reload() (in `finally`) reconciles
+    // with the server afterward — including rolling this back if the
+    // write actually failed.
+    setCheckedInTodayIds((prev) => new Set(prev).add(habitId));
+    try {
+      await performCheckIn(habitId, getCurrentAppDate());
+    } finally {
+      await reload();
+    }
   }
 
   async function handleCheckOut(habitId: string) {
     if (!checkedInTodayIds.has(habitId)) return;
-    await performCheckOut(habitId, getCurrentAppDate());
-    await reload();
+    setCheckedInTodayIds((prev) => {
+      const next = new Set(prev);
+      next.delete(habitId);
+      return next;
+    });
+    try {
+      await performCheckOut(habitId, getCurrentAppDate());
+    } finally {
+      await reload();
+    }
   }
 
   return (

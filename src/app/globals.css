@@ -56,9 +56,9 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   pointer-events: none;
-  animation: confetti-burst 600ms ease-out forwards;
+  animation: confetti-burst 650ms ease-out forwards;
 }
