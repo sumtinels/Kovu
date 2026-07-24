@@ -1,4 +1,5 @@
 import type { Habit } from "@/lib/types";
+import { PawCheckButton } from "./PawCheckButton";
 
 interface HabitCardProps {
   habit: Habit;
@@ -16,16 +17,11 @@ export function HabitCard({ habit, onCheckIn, onCheckOut, checkedInToday = false
           🔥 {habit.currentStreak} day streak (best: {habit.longestStreak})
         </p>
       </div>
-      <button
-        onClick={() => (checkedInToday ? onCheckOut(habit.id) : onCheckIn(habit.id))}
-        className={
-          checkedInToday
-            ? "bg-gray-200 text-gray-700 rounded px-3 py-1.5 text-sm hover:bg-gray-300"
-            : "bg-emerald-600 text-white rounded px-3 py-1.5 text-sm"
-        }
-      >
-        {checkedInToday ? "Checked in ✓ (tap to undo)" : "Check in"}
-      </button>
+      <PawCheckButton
+        checked={checkedInToday}
+        onCheckIn={() => onCheckIn(habit.id)}
+        onCheckOut={() => onCheckOut(habit.id)}
+      />
     </div>
   );
 }
