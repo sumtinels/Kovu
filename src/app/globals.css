@@ -3,6 +3,13 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --kovu-gold: #e0a548;
+  --kovu-burnt: #c4652b;
+  --kovu-green: #5b7b3c;
+  --kovu-dusk: #3a2b52;
+  --kovu-navy: #1a1224;
+  --kovu-bone: #f4e8c8;
+  --kovu-amber: #b8863a;
 }
 
 @theme inline {
@@ -10,6 +17,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-press-start-2p);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,6 +31,40 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.pixel-border {
+  border: 3px solid var(--kovu-navy);
+  box-shadow: 4px 4px 0 var(--kovu-navy);
+}
+
+.pixel-border-sm {
+  border: 2px solid var(--kovu-navy);
+  box-shadow: 3px 3px 0 var(--kovu-navy);
+}
+
+.pixel-btn {
+  font-family: var(--font-pixel), monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+  border: 3px solid var(--kovu-navy);
+  box-shadow: 3px 3px 0 var(--kovu-navy);
+  padding: 8px 14px;
+  cursor: pointer;
+  color: var(--kovu-navy);
+  background: var(--kovu-gold);
+  transition: transform 60ms ease-out, box-shadow 60ms ease-out;
+}
+
+.pixel-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--kovu-navy);
+}
+
+.pixel-btn--success {
+  background: var(--kovu-green);
+  color: var(--kovu-bone);
 }
 
 @keyframes paw-pop {
