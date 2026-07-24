@@ -10,15 +10,24 @@ const habit: Habit = {
 
 describe("HabitCard", () => {
   it("shows the habit name and current streak", () => {
-    render(<HabitCard habit={habit} onCheckIn={() => {}} />);
+    render(<HabitCard habit={habit} onCheckIn={() => {}} onCheckOut={() => {}} />);
     expect(screen.getByText("Drink water")).toBeInTheDocument();
     expect(screen.getByText(/3/)).toBeInTheDocument();
   });
 
   it("calls onCheckIn with the habit id when the check-in button is clicked", () => {
     const onCheckIn = jest.fn();
-    render(<HabitCard habit={habit} onCheckIn={onCheckIn} />);
+    render(<HabitCard habit={habit} onCheckIn={onCheckIn} onCheckOut={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: /check in/i }));
     expect(onCheckIn).toHaveBeenCalledWith("h1");
+  });
+
+  it("calls onCheckOut with the habit id when the checked-in button is clicked", () => {
+    const onCheckOut = jest.fn();
+    render(
+      <HabitCard habit={habit} onCheckIn={() => {}} onCheckOut={onCheckOut} checkedInToday />
+    );
+    fireEvent.click(screen.getByRole("button", { name: /checked in/i }));
+    expect(onCheckOut).toHaveBeenCalledWith("h1");
   });
 });

@@ -1,6 +1,6 @@
 import { collection, doc, getDocs, setDoc } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
-import { checkInHabit } from "./habits";
+import { checkInHabit, checkOutHabit } from "./habits";
 import { listMilestones, markMilestoneAchieved } from "./milestones";
 import { getUserProgress, saveUserProgress } from "./userProgress";
 import { computeMilestoneProgress } from "@/lib/gamification/milestones";
@@ -77,4 +77,26 @@ export async function performCheckIn(
   await saveUserProgress(progress);
 
   return { habit, newlyAwardedBadges, progress };
+}
+
+// Undoes a same-day check-in (habit was tapped by mistake, or the user
+// wants to keep working on it before locking it in). Reverses the points
+// that check-in awarded; leaves any badges/freezes already banked today
+// alone (see checkOutHabit's comment for why).
+export async function performCheckOut(
+  habitId: string,
+  date: string
+): Promise<{ habit: Habit; progress: UserProgress }> {
+  const { habit, removed } = await checkOutHabit(habitId, date);
+
+  if (!removed) {
+    const progress = await getUserProgress();
+    return { habit, progress };
+  }
+
+  const startingProgress = await getUserProgress();
+  const progress = applyCheckInPoints(startingProgress, habit.categoryId, -habit.pointValue);
+  await saveUserProgress(progress);
+
+  return { habit, progress };
 }

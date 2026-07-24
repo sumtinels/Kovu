@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -106,4 +107,53 @@ export async function checkInHabit(
     freezesRemaining: streakResult.freezesRemaining,
     alreadyCheckedIn: false,
   };
+}
+
+export interface CheckOutHabitResult {
+  habit: Habit;
+  /** True when a check-in for `date` actually existed and was removed. */
+  removed: boolean;
+}
+
+// Undoes a same-day check-in — deletes today's checkIns doc(s) for this
+// habit and recomputes the streak from the remaining history. Does not
+// touch badges or streak freezes already awarded for a milestone completed
+// earlier today; those stay banked (a known, accepted limitation — reversing
+// them would need to re-derive "would this milestone still be achieved"
+// across every other habit too, which isn't worth the complexity for an
+// accidental-tap undo button).
+export async function checkOutHabit(habitId: string, date: string): Promise<CheckOutHabitResult> {
+  const db = getFirestoreClient();
+  const habitRef = doc(db, HABITS_COLLECTION, habitId);
+  const habitSnap = await getDoc(habitRef);
+  if (!habitSnap.exists()) throw new Error(`Habit ${habitId} not found`);
+  const habit = habitSnap.data() as Habit;
+
+  const todaysCheckInsSnap = await getDocs(
+    query(
+      collection(db, CHECKINS_COLLECTION),
+      where("habitId", "==", habitId),
+      where("date", "==", date)
+    )
+  );
+
+  if (todaysCheckInsSnap.empty) {
+    return { habit, removed: false };
+  }
+
+  await Promise.all(todaysCheckInsSnap.docs.map((d) => deleteDoc(d.ref)));
+
+  const historySnap = await getDocs(
+    query(collection(db, CHECKINS_COLLECTION), where("habitId", "==", habitId))
+  );
+  const checkIns = historySnap.docs.map((d) => d.data() as HabitCheckIn);
+  const streakResult = computeStreakUpdate({ checkIns, today: date, availableFreezes: 0 });
+
+  const updatedHabit: Habit = {
+    ...habit,
+    currentStreak: streakResult.currentStreak,
+    longestStreak: streakResult.longestStreak,
+  };
+  await setDoc(habitRef, updatedHabit);
+  return { habit: updatedHabit, removed: true };
 }

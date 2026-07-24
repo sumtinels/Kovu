@@ -17,12 +17,37 @@ function currentHHMM(): string {
   return `${hours}:${minutes}`;
 }
 
+// Mirrors src/lib/appDate.ts's client-side rule: Kovu's "day" rolls over at
+// this hour local time (Asia/Kolkata here — Cloud Functions run in UTC
+// internally regardless of the schedule's timeZone, so this has to compute
+// the IST wall-clock date explicitly rather than using new Date() directly).
+const DAY_START_HOUR = 3;
+
 /**
- * Returns today's date as an ISO "YYYY-MM-DD" string.
- * @return {string} today's date as "YYYY-MM-DD"
+ * Returns the current app-day (Asia/Kolkata, DAY_START_HOUR cutoff) as an
+ * ISO "YYYY-MM-DD" string.
+ * @return {string} the current app-day as "YYYY-MM-DD"
  */
 function todayIsoDate(): string {
-  return new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hour12: false,
+  }).formatToParts(now);
+  const get = (type: string) =>
+    parts.find((p) => p.type === type)?.value ?? "0";
+  const hour = Number(get("hour")) % 24;
+  const dateStr = `${get("year")}-${get("month")}-${get("day")}`;
+
+  if (hour >= DAY_START_HOUR) return dateStr;
+
+  const effective = new Date(`${dateStr}T00:00:00Z`);
+  effective.setUTCDate(effective.getUTCDate() - 1);
+  return effective.toISOString().slice(0, 10);
 }
 
 // Runs every minute; fires a reminder for any habit whose reminderTime
