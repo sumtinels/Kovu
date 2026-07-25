@@ -40,7 +40,12 @@ export interface TaskItem {
   categoryId: CategoryId | null;
   name: string;
   done: boolean;
-  createdAt: string;
+  createdAt: string; // ISO date
+  bonus?: boolean;
+  difficulty?: "small" | "medium" | "large" | null;
+  deadline?: string | null; // ISO datetime, set when bonus is true
+  bonusPoints?: number | null; // computed once at creation, stored
+  bonusPointsAwarded?: boolean; // true once completion has granted bonusPoints
 }
 
 export type MilestoneType = "single_habit" | "combo" | "overall";
