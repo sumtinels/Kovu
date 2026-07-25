@@ -9,7 +9,7 @@ const config: Config = {
   transform: {
     "^.+\\.(t|j)sx?$": ["ts-jest", { tsconfig: "tsconfig.json" }],
   },
-  testPathIgnorePatterns: ["/node_modules/", "/.next/"],
+  testPathIgnorePatterns: ["/node_modules/", "/.next/", "/.claude/worktrees/"],
 };
 
 export default config;
