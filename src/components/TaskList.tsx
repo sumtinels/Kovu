@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
 import { ensureAnonymousAuth } from "@/lib/firebase/ensureAnonymousAuth";
-import { toggleTaskDone } from "@/lib/firestore/tasks";
+import { createTaskItem, toggleTaskDone, type CreateTaskItemInput } from "@/lib/firestore/tasks";
+import { isBonusExpired } from "@/lib/gamification/bonusTasks";
+import { AddTaskForm } from "./AddTaskForm";
+import { BonusCountdown } from "./BonusCountdown";
 import type { TaskItem } from "@/lib/types";
 
 export function TaskList() {
@@ -28,14 +31,30 @@ export function TaskList() {
     await reload();
   }
 
+  async function handleCreate(input: CreateTaskItemInput) {
+    await createTaskItem(input);
+    await reload();
+  }
+
   return (
-    <ul className="flex flex-col gap-2">
-      {tasks.map((task) => (
-        <li key={task.id} className="flex items-center gap-2">
-          <input type="checkbox" checked={task.done} onChange={() => handleToggle(task)} />
-          <span className={task.done ? "line-through text-gray-400" : ""}>{task.name}</span>
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-4">
+      <AddTaskForm onSubmit={handleCreate} />
+      <ul className="flex flex-col gap-2">
+        {tasks.map((task) => {
+          const active = Boolean(task.bonus) && !isBonusExpired(task, new Date().toISOString());
+          return (
+            <li key={task.id} className="flex items-center gap-2">
+              <input type="checkbox" checked={task.done} onChange={() => handleToggle(task)} />
+              <span className={task.done ? "line-through text-gray-400" : ""}>{task.name}</span>
+              {active && task.deadline && (
+                <span className="text-xs text-amber-600">
+                  ⭐ {task.bonusPoints} pts · <BonusCountdown deadline={task.deadline} />
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
