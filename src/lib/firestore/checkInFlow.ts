@@ -3,8 +3,10 @@ import { getFirestoreClient } from "@/lib/firebase/client";
 import { checkInHabit, checkOutHabit } from "./habits";
 import { listMilestones, markMilestoneAchieved } from "./milestones";
 import { getUserProgress, saveUserProgress } from "./userProgress";
+import { getDailyBoost, getOrCreateDailyBoost } from "./dailyBoost";
 import { computeMilestoneProgress } from "@/lib/gamification/milestones";
 import { applyCheckInPoints, levelForPoints } from "@/lib/gamification/points";
+import { BOOST_MULTIPLIER } from "@/lib/gamification/dailyBoost";
 import type { Badge, Habit, UserProgress } from "@/lib/types";
 
 const HABITS_COLLECTION = "habits";
@@ -41,7 +43,11 @@ export async function performCheckIn(
   const habitsById = await loadAllHabitsById();
   habitsById[habit.id] = habit;
 
-  let progress = applyCheckInPoints(startingProgress, habit.categoryId, habit.pointValue);
+  const boost = await getOrCreateDailyBoost(date, Object.values(habitsById));
+  const effectivePointValue =
+    boost.habitId === habit.id ? habit.pointValue * BOOST_MULTIPLIER : habit.pointValue;
+
+  let progress = applyCheckInPoints(startingProgress, habit.categoryId, effectivePointValue);
   if (freezeConsumed) {
     progress = { ...progress, streakFreezes: freezesRemaining };
   }
@@ -95,7 +101,10 @@ export async function performCheckOut(
   }
 
   const startingProgress = await getUserProgress();
-  const progress = applyCheckInPoints(startingProgress, habit.categoryId, -habit.pointValue);
+  const boost = await getDailyBoost(date);
+  const effectivePointValue =
+    boost?.habitId === habit.id ? habit.pointValue * BOOST_MULTIPLIER : habit.pointValue;
+  const progress = applyCheckInPoints(startingProgress, habit.categoryId, -effectivePointValue);
   await saveUserProgress(progress);
 
   return { habit, progress };
