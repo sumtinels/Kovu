@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "jest"
+    "test": "jest",
+    "generate-sprites": "node scripts/generate-mascot-sprites.mjs"
   },
   "dependencies": {
     "@serwist/turbopack": "^9.5.12",
@@ -39,6 +40,7 @@
     "identity-obj-proxy": "^3.0.0",
     "jest": "^30.4.2",
     "jest-environment-jsdom": "^30.4.1",
+    "sharp": "^0.35.3",
     "tailwindcss": "^4",
     "ts-jest": "^29.4.12",
     "ts-node": "^10.9.2",
