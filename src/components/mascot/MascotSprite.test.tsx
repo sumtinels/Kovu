@@ -1,17 +1,34 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MascotSprite } from "./MascotSprite";
+import { MASCOT_SPRITE_SHEETS } from "./mascotSpriteSheets";
 
 describe("MascotSprite", () => {
-  it("renders an svg with the stage and mood reflected in data attributes", () => {
+  it("renders with the stage and mood reflected in data attributes", () => {
     render(<MascotSprite stage="cub" mood="energetic" />);
-    const svg = screen.getByTestId("mascot-sprite");
-    expect(svg).toHaveAttribute("data-stage", "cub");
-    expect(svg).toHaveAttribute("data-mood", "energetic");
+    const sprite = screen.getByTestId("mascot-sprite");
+    expect(sprite).toHaveAttribute("data-stage", "cub");
+    expect(sprite).toHaveAttribute("data-mood", "energetic");
   });
 
-  it("applies the mood-specific animation class", () => {
+  it("uses the idle sprite sheet for the given stage/mood by default", () => {
     render(<MascotSprite stage="young_lion" mood="sleepy" />);
-    expect(screen.getByTestId("mascot-sprite")).toHaveClass("mascot-anim-sleepy");
+    const sprite = screen.getByTestId("mascot-sprite");
+    expect(sprite).toHaveStyle({
+      backgroundImage: `url(${MASCOT_SPRITE_SHEETS.young_lion.sleepy.idle.src})`,
+    });
+  });
+
+  it("switches to the reaction sprite sheet when reacting is true", () => {
+    render(<MascotSprite stage="cub" mood="content" reacting />);
+    const sprite = screen.getByTestId("mascot-sprite");
+    expect(sprite).toHaveStyle({
+      backgroundImage: `url(${MASCOT_SPRITE_SHEETS.cub.content.reaction.src})`,
+    });
+  });
+
+  it("applies pixelated image rendering", () => {
+    render(<MascotSprite stage="cub" mood="content" />);
+    expect(screen.getByTestId("mascot-sprite")).toHaveStyle({ imageRendering: "pixelated" });
   });
 
   it("calls onTap when clicked", () => {
@@ -19,14 +36,5 @@ describe("MascotSprite", () => {
     render(<MascotSprite stage="cub" mood="content" onTap={onTap} />);
     fireEvent.click(screen.getByTestId("mascot-sprite"));
     expect(onTap).toHaveBeenCalledTimes(1);
-  });
-
-  it("renders more pixels for the maned_adult stage than the cub stage", () => {
-    const { unmount } = render(<MascotSprite stage="cub" mood="content" />);
-    const cubPixelCount = screen.getByTestId("mascot-sprite").querySelectorAll("rect").length;
-    unmount();
-    render(<MascotSprite stage="maned_adult" mood="content" />);
-    const adultPixelCount = screen.getByTestId("mascot-sprite").querySelectorAll("rect").length;
-    expect(adultPixelCount).toBeGreaterThan(cubPixelCount);
   });
 });

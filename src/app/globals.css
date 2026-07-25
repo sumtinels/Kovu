@@ -180,6 +180,11 @@ body {
   cursor: pointer;
 }
 
+@keyframes sprite-play {
+  from { background-position: 0 0; }
+  to { background-position: -100% 0; }
+}
+
 .mascot-companion {
   position: relative;
   display: inline-block;
