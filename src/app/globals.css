@@ -10,6 +10,20 @@
   --kovu-navy: #1a1224;
   --kovu-bone: #f4e8c8;
   --kovu-amber: #b8863a;
+
+  --kovu-cat-health: var(--kovu-green);
+  --kovu-cat-learning: #3a6ea5;
+  --kovu-cat-workflow: var(--kovu-amber);
+  --kovu-cat-hygiene: #4fb3bf;
+  --kovu-cat-mental_health: #8a5fb0;
+  --kovu-cat-spirituality: #c9a227;
+  --kovu-cat-relationships: #d16b8f;
+  --kovu-cat-career_outreach: var(--kovu-burnt);
+  --kovu-cat-projects: #6b8e9e;
+
+  --kovu-feedback-success: var(--kovu-green);
+  --kovu-feedback-milestone: var(--kovu-gold);
+  --kovu-feedback-danger: #c0392b;
 }
 
 @theme inline {
