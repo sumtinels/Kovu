@@ -72,3 +72,8 @@ export interface UserProgress {
   levelByCategory: Record<CategoryId, number>;
   streakFreezes: number;
 }
+
+export interface DailyBoost {
+  date: string; // "YYYY-MM-DD"
+  habitId: string;
+}
