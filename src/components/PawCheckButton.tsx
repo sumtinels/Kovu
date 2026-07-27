@@ -37,10 +37,8 @@ export function PawCheckButton({ checked, pointValue, onCheckIn, onCheckOut }: P
         onPointerUp={() => setPressed(false)}
         onPointerLeave={() => setPressed(false)}
         onClick={handleClick}
-        className={`relative z-0 rounded-full p-2.5 transition-transform duration-150 ease-out ${
-          pressed ? "scale-75" : "scale-100"
-        } ${popping ? "paw-pop" : ""} ${
-          checked ? "bg-emerald-600" : "bg-gray-700 hover:bg-gray-600"
+        className={`relative z-0 paw-btn ${pressed ? "paw-btn--pressed" : ""} ${popping ? "paw-pop" : ""} ${
+          checked ? "paw-btn--checked" : ""
         }`}
       >
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
