@@ -297,3 +297,33 @@ body {
 .pixel-progress-chunk--filled {
   background: var(--kovu-green);
 }
+
+.trail-track {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  position: relative;
+  padding-top: 20px;
+}
+
+.trail-tile {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--kovu-navy);
+  background: var(--kovu-green);
+}
+
+.trail-tile[data-tile-kind="checkpoint"] {
+  background: var(--kovu-cat-learning, #3a6ea5);
+}
+
+.trail-tile[data-tile-kind="flag"] {
+  background: var(--kovu-gold);
+}
+
+.trail-marker {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 14px;
+}
