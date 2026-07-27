@@ -19,6 +19,7 @@ export function HabitCard({ habit, onCheckIn, onCheckOut, checkedInToday = false
       </div>
       <PawCheckButton
         checked={checkedInToday}
+        pointValue={habit.pointValue}
         onCheckIn={() => onCheckIn(habit.id)}
         onCheckOut={() => onCheckOut(habit.id)}
       />
