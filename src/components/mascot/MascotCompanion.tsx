@@ -3,11 +3,12 @@
 import { useState, useRef, useEffect } from "react";
 import type { MascotMood, MascotStage } from "@/lib/mascot/mascotState";
 import { MascotSprite } from "./MascotSprite";
+import { MoodIcon } from "./moodIcons";
 
-const BUBBLE_ICON: Record<MascotMood, string> = {
-  energetic: "✨",
-  content: "🌿",
-  sleepy: "💤",
+const STAGE_LABEL: Record<MascotStage, string> = {
+  cub: "Cub",
+  young_lion: "Young Lion",
+  maned_adult: "Maned Adult",
 };
 
 const BUBBLE_VISIBLE_MS = 2000;
@@ -16,11 +17,12 @@ interface MascotCompanionProps {
   stage: MascotStage;
   mood: MascotMood;
   size?: number;
+  justLeveledUp?: boolean;
 }
 
-export function MascotCompanion({ stage, mood, size = 128 }: MascotCompanionProps) {
+export function MascotCompanion({ stage, mood, size = 128, justLeveledUp = false }: MascotCompanionProps) {
   const [bubbleVisible, setBubbleVisible] = useState(false);
-  const timeoutIdRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutIdRef = useRef<number | ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     return () => {
@@ -31,7 +33,6 @@ export function MascotCompanion({ stage, mood, size = 128 }: MascotCompanionProp
   }, []);
 
   function handleTap() {
-    // Clear any pending timeout from a previous tap
     if (timeoutIdRef.current) {
       clearTimeout(timeoutIdRef.current);
     }
@@ -47,10 +48,15 @@ export function MascotCompanion({ stage, mood, size = 128 }: MascotCompanionProp
     <div className="mascot-companion">
       {bubbleVisible && (
         <div data-testid="mascot-thought-bubble" className="mascot-thought-bubble pixel-border-sm">
-          {BUBBLE_ICON[mood]}
+          <MoodIcon mood={mood} />
         </div>
       )}
-      <MascotSprite stage={stage} mood={mood} size={size} onTap={handleTap} />
+      {justLeveledUp && (
+        <div data-testid="mascot-levelup-banner" className="mascot-levelup-banner pixel-border-sm">
+          Kovu is now a {STAGE_LABEL[stage]}!
+        </div>
+      )}
+      <MascotSprite stage={stage} mood={mood} size={size} reacting={justLeveledUp} onTap={handleTap} />
     </div>
   );
 }

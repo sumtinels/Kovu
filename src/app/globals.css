@@ -199,3 +199,25 @@ body {
   font-size: 14px;
   z-index: 2;
 }
+
+@keyframes levelup-flash {
+  0% { opacity: 0; transform: scale(0.8); }
+  20% { opacity: 1; transform: scale(1.05); }
+  80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.mascot-levelup-banner {
+  animation: levelup-flash 2400ms steps(8) forwards;
+  font-family: var(--font-pixel), monospace;
+  font-size: 11px;
+  text-align: center;
+  color: var(--kovu-navy);
+  background: var(--kovu-gold);
+  padding: 6px 10px;
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
