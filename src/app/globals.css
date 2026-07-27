@@ -259,3 +259,25 @@ body {
   transform: translateX(-50%);
   white-space: nowrap;
 }
+
+/* Heatmap color-scale override */
+.react-calendar-heatmap .color-empty {
+  fill: var(--kovu-bone);
+}
+.react-calendar-heatmap .color-scale-1 {
+  fill: #cddbb0;
+}
+.react-calendar-heatmap .color-scale-2 {
+  fill: #9db571;
+}
+.react-calendar-heatmap .color-scale-3 {
+  fill: var(--kovu-green);
+}
+.react-calendar-heatmap .color-scale-4 {
+  fill: var(--kovu-dusk);
+}
+.react-calendar-heatmap rect {
+  rx: 0;
+  stroke: var(--kovu-navy);
+  stroke-width: 1px;
+}
