@@ -247,22 +247,6 @@ body {
   stroke-width: 1px;
 }
 
-.pixel-progress-track {
-  display: flex;
-  gap: 2px;
-}
-
-.pixel-progress-chunk {
-  flex: 1;
-  height: 10px;
-  background: var(--kovu-bone);
-  border: 1px solid var(--kovu-navy);
-}
-
-.pixel-progress-chunk--filled {
-  background: var(--kovu-green);
-}
-
 .trail-track {
   display: flex;
   gap: 2px;
