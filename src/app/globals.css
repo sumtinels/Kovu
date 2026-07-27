@@ -149,6 +149,44 @@ body {
   animation: confetti-burst 650ms ease-out forwards;
 }
 
+@keyframes square-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.burst-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  animation: square-burst 600ms steps(6) forwards;
+}
+
+@keyframes points-pop-rise {
+  0% { transform: translate(-50%, 0); opacity: 1; }
+  100% { transform: translate(-50%, -28px); opacity: 0; }
+}
+
+.points-pop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  font-family: var(--font-pixel), monospace;
+  font-size: 11px;
+  color: var(--kovu-feedback-milestone);
+  animation: points-pop-rise 650ms steps(5) forwards;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
 @keyframes mascot-bounce {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-10px) rotate(-3deg); }
