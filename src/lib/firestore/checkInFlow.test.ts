@@ -12,13 +12,10 @@ import { performCheckIn, performCheckOut } from "./checkInFlow";
 import { createHabit } from "./habits";
 import { createMilestone } from "./milestones";
 import { getUserProgress } from "./userProgress";
-import { resetEmulatorProject } from "./testUtils/emulator";
 
 describe("performCheckIn", () => {
   beforeAll(async () => {
-    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = "demo-kovu-checkinflow";
     process.env.FIRESTORE_EMULATOR_HOST = "localhost:8080";
-    await resetEmulatorProject("demo-kovu-checkinflow");
 
     // The pre-existing tests below assert exact point totals and don't
     // involve boosted habits. But getOrCreateDailyBoost picks a boosted
