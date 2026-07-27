@@ -1,3 +1,5 @@
+const SEGMENT_COUNT = 10;
+
 interface MilestoneProgressBarProps {
   name: string;
   currentStreak: number;
@@ -5,7 +7,10 @@ interface MilestoneProgressBarProps {
 }
 
 export function MilestoneProgressBar({ name, currentStreak, targetStreak }: MilestoneProgressBarProps) {
-  const pct = Math.min(100, Math.round((currentStreak / targetStreak) * 100));
+  const filledChunks = Math.min(
+    SEGMENT_COUNT,
+    Math.round((currentStreak / targetStreak) * SEGMENT_COUNT)
+  );
 
   return (
     <div className="mb-3">
@@ -15,12 +20,14 @@ export function MilestoneProgressBar({ name, currentStreak, targetStreak }: Mile
           {currentStreak} / {targetStreak}
         </span>
       </div>
-      <div className="w-full bg-gray-200 rounded-full h-2">
-        <div
-          data-testid="progress-bar-fill"
-          className="bg-indigo-600 h-2 rounded-full transition-all"
-          style={{ width: `${pct}%` }}
-        />
+      <div className="pixel-progress-track">
+        {Array.from({ length: SEGMENT_COUNT }, (_, i) => (
+          <div
+            key={i}
+            data-testid="progress-chunk"
+            className={`pixel-progress-chunk ${i < filledChunks ? "pixel-progress-chunk--filled" : ""}`.trim()}
+          />
+        ))}
       </div>
     </div>
   );
