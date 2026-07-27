@@ -56,7 +56,7 @@ export async function toggleTaskDone(taskId: string, done: boolean): Promise<Tas
 
   if (task.bonus && done && !task.done) {
     const now = new Date().toISOString();
-    if (!isBonusExpired(task, now) && task.bonusPoints && task.categoryId) {
+    if (!isBonusExpired(task, now) && task.bonusPoints != null && task.categoryId) {
       const progress = await getUserProgress();
       await saveUserProgress(applyCheckInPoints(progress, task.categoryId, task.bonusPoints));
       bonusPointsAwarded = true;

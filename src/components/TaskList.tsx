@@ -41,7 +41,8 @@ export function TaskList() {
       <AddTaskForm onSubmit={handleCreate} />
       <ul className="flex flex-col gap-2">
         {tasks.map((task) => {
-          const active = Boolean(task.bonus) && !isBonusExpired(task, new Date().toISOString());
+          const active =
+            Boolean(task.bonus) && !isBonusExpired(task, new Date().toISOString()) && !task.done;
           return (
             <li key={task.id} className="flex items-center gap-2">
               <input type="checkbox" checked={task.done} onChange={() => handleToggle(task)} />
