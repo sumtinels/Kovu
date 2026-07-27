@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import type { MascotMood, MascotStage } from "@/lib/mascot/mascotState";
 import { MascotSprite } from "./MascotSprite";
 import { MoodIcon } from "./moodIcons";
+import { LEVEL_UP_SPRITE_SHEETS } from "./mascotSpriteSheets";
 
 const STAGE_LABEL: Record<MascotStage, string> = {
   cub: "Cub",
@@ -56,7 +57,14 @@ export function MascotCompanion({ stage, mood, size = 128, justLeveledUp = false
           Kovu is now a {STAGE_LABEL[stage]}!
         </div>
       )}
-      <MascotSprite stage={stage} mood={mood} size={size} reacting={justLeveledUp} onTap={handleTap} />
+      <MascotSprite
+        stage={stage}
+        mood={mood}
+        size={size}
+        reacting={justLeveledUp}
+        levelUpSheet={justLeveledUp && stage !== "cub" ? LEVEL_UP_SPRITE_SHEETS[stage] : undefined}
+        onTap={handleTap}
+      />
     </div>
   );
 }

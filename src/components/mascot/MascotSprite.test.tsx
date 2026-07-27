@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MascotSprite } from "./MascotSprite";
-import { MASCOT_SPRITE_SHEETS } from "./mascotSpriteSheets";
+import { MASCOT_SPRITE_SHEETS, LEVEL_UP_SPRITE_SHEETS } from "./mascotSpriteSheets";
 
 describe("MascotSprite", () => {
   it("renders with the stage and mood reflected in data attributes", () => {
@@ -29,6 +29,21 @@ describe("MascotSprite", () => {
   it("applies pixelated image rendering", () => {
     render(<MascotSprite stage="cub" mood="content" />);
     expect(screen.getByTestId("mascot-sprite")).toHaveStyle({ imageRendering: "pixelated" });
+  });
+
+  it("uses the levelUpSheet when provided, overriding idle/reaction lookup", () => {
+    render(
+      <MascotSprite
+        stage="young_lion"
+        mood="content"
+        reacting
+        levelUpSheet={LEVEL_UP_SPRITE_SHEETS.young_lion}
+      />,
+    );
+    const sprite = screen.getByTestId("mascot-sprite");
+    expect(sprite).toHaveStyle({
+      backgroundImage: `url(${LEVEL_UP_SPRITE_SHEETS.young_lion.src})`,
+    });
   });
 
   it("calls onTap when clicked", () => {

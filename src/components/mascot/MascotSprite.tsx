@@ -2,19 +2,20 @@
 
 import type { CSSProperties } from "react";
 import type { MascotMood, MascotStage } from "@/lib/mascot/mascotState";
-import { MASCOT_SPRITE_SHEETS } from "./mascotSpriteSheets";
+import { MASCOT_SPRITE_SHEETS, type SpriteSheetMeta } from "./mascotSpriteSheets";
 
 interface MascotSpriteProps {
   stage: MascotStage;
   mood: MascotMood;
   size?: number;
   reacting?: boolean;
+  levelUpSheet?: SpriteSheetMeta;
   onTap?: () => void;
 }
 
-export function MascotSprite({ stage, mood, size = 128, reacting = false, onTap }: MascotSpriteProps) {
+export function MascotSprite({ stage, mood, size = 128, reacting = false, levelUpSheet, onTap }: MascotSpriteProps) {
   const sheets = MASCOT_SPRITE_SHEETS[stage][mood];
-  const sheet = reacting ? sheets.reaction : sheets.idle;
+  const sheet = levelUpSheet ?? (reacting ? sheets.reaction : sheets.idle);
 
   const style: CSSProperties = {
     width: size,
