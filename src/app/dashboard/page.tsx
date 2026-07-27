@@ -5,8 +5,9 @@ import { collection, getDocs } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
 import { ensureAnonymousAuth } from "@/lib/firebase/ensureAnonymousAuth";
 import { HeatmapGrid } from "@/components/HeatmapGrid";
-import { MilestoneProgressBar } from "@/components/MilestoneProgressBar";
+import { MilestonePath } from "@/components/MilestonePath";
 import { PointsTrendChart, type DailyPoints } from "@/components/PointsTrendChart";
+import { MascotCompanion } from "@/components/mascot/MascotCompanion";
 import { computeMilestoneProgress } from "@/lib/gamification/milestones";
 import type { Habit, HabitCheckIn, Milestone } from "@/lib/types";
 
@@ -56,6 +57,11 @@ export default function DashboardPage() {
 
   return (
     <main className="max-w-2xl mx-auto p-6 flex flex-col gap-8">
+      <section className="flex items-center gap-3">
+        <MascotCompanion stage="cub" mood="content" size={48} />
+        <span className="text-sm text-gray-500">Kovu is watching your progress</span>
+      </section>
+
       <section>
         <h2 className="text-lg font-semibold mb-2">Consistency</h2>
         <HeatmapGrid checkIns={checkIns} startDate={yearAgo} endDate={today} />
@@ -66,7 +72,7 @@ export default function DashboardPage() {
         {milestones.map((m) => {
           const progress = computeMilestoneProgress(m, habitsById);
           return (
-            <MilestoneProgressBar
+            <MilestonePath
               key={m.id}
               name={m.name}
               currentStreak={progress.currentStreak}
