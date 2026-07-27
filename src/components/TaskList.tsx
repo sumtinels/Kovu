@@ -5,6 +5,8 @@ import { collection, getDocs } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
 import { ensureAnonymousAuth } from "@/lib/firebase/ensureAnonymousAuth";
 import { toggleTaskDone } from "@/lib/firestore/tasks";
+import { PixelCard } from "./pixel/PixelCard";
+import { PixelCheckbox } from "./pixel/PixelCheckbox";
 import type { TaskItem } from "@/lib/types";
 
 export function TaskList() {
@@ -31,9 +33,10 @@ export function TaskList() {
   return (
     <ul className="flex flex-col gap-2">
       {tasks.map((task) => (
-        <li key={task.id} className="flex items-center gap-2">
-          <input type="checkbox" checked={task.done} onChange={() => handleToggle(task)} />
-          <span className={task.done ? "line-through text-gray-400" : ""}>{task.name}</span>
+        <li key={task.id}>
+          <PixelCard>
+            <PixelCheckbox checked={task.done} onChange={() => handleToggle(task)} label={task.name} />
+          </PixelCard>
         </li>
       ))}
     </ul>
