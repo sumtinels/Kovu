@@ -241,6 +241,12 @@ body {
   animation: badge-orbit 4000ms ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .neglected-category-badge {
+    animation: none;
+  }
+}
+
 /* Heatmap color-scale override. Selectors are bumped to
    svg.react-calendar-heatmap (not just .react-calendar-heatmap) so they
    out-specificity react-calendar-heatmap/dist/styles.css's identical
