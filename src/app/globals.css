@@ -253,14 +253,18 @@ body {
    `.react-calendar-heatmap .color-*` rules — that library stylesheet is
    imported inside HeatmapGrid.tsx and loads after this file, so on a
    specificity tie it would otherwise win the cascade. */
+:root {
+  --kovu-heatmap-scale-1: #cddbb0;
+  --kovu-heatmap-scale-2: #9db571;
+}
 svg.react-calendar-heatmap .color-empty {
   fill: var(--kovu-bone);
 }
 svg.react-calendar-heatmap .color-scale-1 {
-  fill: #cddbb0;
+  fill: var(--kovu-heatmap-scale-1);
 }
 svg.react-calendar-heatmap .color-scale-2 {
-  fill: #9db571;
+  fill: var(--kovu-heatmap-scale-2);
 }
 svg.react-calendar-heatmap .color-scale-3 {
   fill: var(--kovu-green);
@@ -272,6 +276,46 @@ svg.react-calendar-heatmap rect {
   rx: 0;
   stroke: var(--kovu-navy);
   stroke-width: 1px;
+}
+/* The library ships no intrinsic sizing rule, so an unstyled svg falls back
+   to the browser default replaced-element width (300px) regardless of how
+   much room its container has — squares render at a few px. Stretch it to
+   fill the container instead. */
+svg.react-calendar-heatmap {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--foreground);
+  opacity: 0.6;
+}
+.heatmap-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--kovu-navy);
+  display: inline-block;
+}
+.heatmap-legend-swatch.color-empty {
+  background-color: var(--kovu-bone);
+}
+.heatmap-legend-swatch.color-scale-1 {
+  background-color: var(--kovu-heatmap-scale-1);
+}
+.heatmap-legend-swatch.color-scale-2 {
+  background-color: var(--kovu-heatmap-scale-2);
+}
+.heatmap-legend-swatch.color-scale-3 {
+  background-color: var(--kovu-green);
+}
+.heatmap-legend-swatch.color-scale-4 {
+  background-color: var(--kovu-dusk);
 }
 
 .trail-track {

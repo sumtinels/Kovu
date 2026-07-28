@@ -59,7 +59,7 @@ export default function DashboardPage() {
   const neglected = neglectedCategory(Object.values(habitsById));
 
   return (
-    <main className="max-w-2xl mx-auto p-6 flex flex-col gap-8">
+    <main className="w-full max-w-2xl mx-auto p-6 flex flex-col gap-8">
       <section className="flex items-center gap-3">
         <MascotCompanion stage="cub" mood="content" size={48} neglectedCategory={neglected} />
         <span className="text-sm text-gray-500">Kovu is watching your progress</span>
@@ -67,6 +67,7 @@ export default function DashboardPage() {
 
       <section>
         <h2 className="text-lg font-semibold mb-2">Consistency</h2>
+        <p className="text-sm text-gray-500 mb-2">Habit check-ins per day, past 12 months</p>
         <HeatmapGrid checkIns={checkIns} startDate={yearAgo} endDate={today} />
       </section>
 

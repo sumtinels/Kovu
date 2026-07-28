@@ -24,7 +24,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="max-w-2xl mx-auto p-6 flex flex-col gap-8">
+    <main className="w-full max-w-2xl mx-auto p-6 flex flex-col gap-8">
       <section className="flex flex-col items-center">
         <MascotCompanion stage="cub" mood="content" size={192} neglectedCategory={neglectedCategory(habits)} />
       </section>
