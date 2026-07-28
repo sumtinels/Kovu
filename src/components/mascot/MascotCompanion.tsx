@@ -2,8 +2,10 @@
 
 import { useState, useRef, useEffect } from "react";
 import type { MascotMood, MascotStage } from "@/lib/mascot/mascotState";
+import type { CategoryId } from "@/lib/types";
 import { MascotSprite } from "./MascotSprite";
 import { MoodIcon } from "./moodIcons";
+import { NeglectedCategoryBadge } from "./NeglectedCategoryBadge";
 import { LEVEL_UP_SPRITE_SHEETS } from "./mascotSpriteSheets";
 
 const STAGE_LABEL: Record<MascotStage, string> = {
@@ -19,9 +21,16 @@ interface MascotCompanionProps {
   mood: MascotMood;
   size?: number;
   justLeveledUp?: boolean;
+  neglectedCategory?: CategoryId | null;
 }
 
-export function MascotCompanion({ stage, mood, size = 128, justLeveledUp = false }: MascotCompanionProps) {
+export function MascotCompanion({
+  stage,
+  mood,
+  size = 128,
+  justLeveledUp = false,
+  neglectedCategory = null,
+}: MascotCompanionProps) {
   const [bubbleVisible, setBubbleVisible] = useState(false);
   const timeoutIdRef = useRef<number | ReturnType<typeof setTimeout> | null>(null);
 
@@ -65,6 +74,7 @@ export function MascotCompanion({ stage, mood, size = 128, justLeveledUp = false
         levelUpSheet={justLeveledUp && stage !== "cub" ? LEVEL_UP_SPRITE_SHEETS[stage] : undefined}
         onTap={handleTap}
       />
+      <NeglectedCategoryBadge categoryId={neglectedCategory} />
     </div>
   );
 }
