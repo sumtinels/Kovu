@@ -225,23 +225,28 @@ body {
   white-space: nowrap;
 }
 
-/* Heatmap color-scale override */
-.react-calendar-heatmap .color-empty {
+/* Heatmap color-scale override. Selectors are bumped to
+   svg.react-calendar-heatmap (not just .react-calendar-heatmap) so they
+   out-specificity react-calendar-heatmap/dist/styles.css's identical
+   `.react-calendar-heatmap .color-*` rules — that library stylesheet is
+   imported inside HeatmapGrid.tsx and loads after this file, so on a
+   specificity tie it would otherwise win the cascade. */
+svg.react-calendar-heatmap .color-empty {
   fill: var(--kovu-bone);
 }
-.react-calendar-heatmap .color-scale-1 {
+svg.react-calendar-heatmap .color-scale-1 {
   fill: #cddbb0;
 }
-.react-calendar-heatmap .color-scale-2 {
+svg.react-calendar-heatmap .color-scale-2 {
   fill: #9db571;
 }
-.react-calendar-heatmap .color-scale-3 {
+svg.react-calendar-heatmap .color-scale-3 {
   fill: var(--kovu-green);
 }
-.react-calendar-heatmap .color-scale-4 {
+svg.react-calendar-heatmap .color-scale-4 {
   fill: var(--kovu-dusk);
 }
-.react-calendar-heatmap rect {
+svg.react-calendar-heatmap rect {
   rx: 0;
   stroke: var(--kovu-navy);
   stroke-width: 1px;
