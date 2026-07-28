@@ -8,6 +8,8 @@ import { createTaskItem, toggleTaskDone, type CreateTaskItemInput } from "@/lib/
 import { isBonusExpired } from "@/lib/gamification/bonusTasks";
 import { AddTaskForm } from "./AddTaskForm";
 import { BonusCountdown } from "./BonusCountdown";
+import { PixelCard } from "./pixel/PixelCard";
+import { PixelCheckbox } from "./pixel/PixelCheckbox";
 import type { TaskItem } from "@/lib/types";
 
 export function TaskList() {
@@ -44,14 +46,15 @@ export function TaskList() {
           const active =
             Boolean(task.bonus) && !isBonusExpired(task, new Date().toISOString()) && !task.done;
           return (
-            <li key={task.id} className="flex items-center gap-2">
-              <input type="checkbox" checked={task.done} onChange={() => handleToggle(task)} />
-              <span className={task.done ? "line-through text-gray-400" : ""}>{task.name}</span>
-              {active && task.deadline && (
-                <span className="text-xs text-amber-600">
-                  ⭐ {task.bonusPoints} pts · <BonusCountdown deadline={task.deadline} />
-                </span>
-              )}
+            <li key={task.id}>
+              <PixelCard>
+                <PixelCheckbox checked={task.done} onChange={() => handleToggle(task)} label={task.name} />
+                {active && task.deadline && (
+                  <p className="text-xs text-amber-600">
+                    ⭐ {task.bonusPoints} pts · <BonusCountdown deadline={task.deadline} />
+                  </p>
+                )}
+              </PixelCard>
             </li>
           );
         })}

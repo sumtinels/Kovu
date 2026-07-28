@@ -3,6 +3,27 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --kovu-gold: #e0a548;
+  --kovu-burnt: #c4652b;
+  --kovu-green: #5b7b3c;
+  --kovu-dusk: #3a2b52;
+  --kovu-navy: #1a1224;
+  --kovu-bone: #f4e8c8;
+  --kovu-amber: #b8863a;
+
+  --kovu-cat-health: var(--kovu-green);
+  --kovu-cat-learning: #3a6ea5;
+  --kovu-cat-workflow: var(--kovu-amber);
+  --kovu-cat-hygiene: #4fb3bf;
+  --kovu-cat-mental_health: #8a5fb0;
+  --kovu-cat-spirituality: #c9a227;
+  --kovu-cat-relationships: #d16b8f;
+  --kovu-cat-career_outreach: var(--kovu-burnt);
+  --kovu-cat-projects: #6b8e9e;
+
+  --kovu-feedback-success: var(--kovu-green);
+  --kovu-feedback-milestone: var(--kovu-gold);
+  --kovu-feedback-danger: #c0392b;
 }
 
 @theme inline {
@@ -10,6 +31,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-press-start-2p);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +47,88 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.pixel-border {
+  border: 3px solid var(--kovu-navy);
+  box-shadow: 4px 4px 0 var(--kovu-navy);
+}
+
+.pixel-border-sm {
+  border: 2px solid var(--kovu-navy);
+  box-shadow: 3px 3px 0 var(--kovu-navy);
+}
+
+.pixel-btn {
+  font-family: var(--font-pixel), monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+  border: 3px solid var(--kovu-navy);
+  box-shadow: 3px 3px 0 var(--kovu-navy);
+  padding: 8px 14px;
+  cursor: pointer;
+  color: var(--kovu-navy);
+  background: var(--kovu-gold);
+  transition: transform 60ms ease-out, box-shadow 60ms ease-out;
+}
+
+.pixel-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--kovu-navy);
+}
+
+.pixel-btn--success {
+  background: var(--kovu-green);
+  color: var(--kovu-bone);
+}
+
+.pixel-card {
+  background: var(--kovu-bone);
+  color: var(--kovu-navy);
+  padding: 12px 16px;
+}
+
+.pixel-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pixel-checkbox {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--kovu-navy);
+  background: var(--kovu-bone);
+  cursor: pointer;
+}
+
+.pixel-checkbox--checked {
+  background: var(--kovu-green);
+}
+
+.pixel-checkbox-label--done {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.paw-btn {
+  border: 3px solid var(--kovu-navy);
+  box-shadow: 3px 3px 0 var(--kovu-navy);
+  background: var(--kovu-dusk);
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 90ms steps(3), box-shadow 90ms steps(3);
+}
+
+.paw-btn--checked {
+  background: var(--kovu-green);
+}
+
+.paw-btn--pressed {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--kovu-navy);
+}
+
 @keyframes paw-pop {
   0% {
     transform: scale(1);
@@ -38,27 +142,164 @@ body {
 }
 
 .paw-pop {
-  animation: paw-pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: paw-pop 380ms steps(6);
 }
 
-@keyframes confetti-burst {
+@keyframes square-burst {
   0% {
     transform: translate(-50%, -50%) scale(1);
     opacity: 1;
   }
   100% {
-    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.3);
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.4);
     opacity: 0;
   }
 }
 
-.confetti-particle {
+.burst-particle {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
+  width: 7px;
+  height: 7px;
   pointer-events: none;
-  animation: confetti-burst 650ms ease-out forwards;
+  animation: square-burst 600ms steps(6) forwards;
+}
+
+@keyframes points-pop-rise {
+  0% { transform: translate(-50%, 0); opacity: 1; }
+  100% { transform: translate(-50%, -28px); opacity: 0; }
+}
+
+.points-pop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  font-family: var(--font-pixel), monospace;
+  font-size: 11px;
+  color: var(--kovu-feedback-milestone);
+  animation: points-pop-rise 650ms steps(5) forwards;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@keyframes sprite-play {
+  from { background-position: 0 0; }
+  to { background-position: -100% 0; }
+}
+
+.mascot-companion {
+  position: relative;
+  display: inline-block;
+}
+
+.mascot-thought-bubble {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: var(--kovu-bone);
+  padding: 3px 7px;
+  font-size: 14px;
+  z-index: 2;
+}
+
+@keyframes levelup-flash {
+  0% { opacity: 0; transform: scale(0.8); }
+  20% { opacity: 1; transform: scale(1.05); }
+  80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.mascot-levelup-banner {
+  animation: levelup-flash 2400ms steps(8) forwards;
+  font-family: var(--font-pixel), monospace;
+  font-size: 11px;
+  text-align: center;
+  color: var(--kovu-navy);
+  background: var(--kovu-gold);
+  padding: 6px 10px;
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+@keyframes badge-orbit {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -3px); }
+  50% { transform: translate(0, -5px); }
+  75% { transform: translate(-3px, -3px); }
+  100% { transform: translate(0, 0); }
+}
+
+.neglected-category-badge {
+  position: absolute;
+  bottom: -4px;
+  left: -8px;
+  z-index: 1;
+  animation: badge-orbit 4000ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neglected-category-badge {
+    animation: none;
+  }
+}
+
+/* Heatmap color-scale override. Selectors are bumped to
+   svg.react-calendar-heatmap (not just .react-calendar-heatmap) so they
+   out-specificity react-calendar-heatmap/dist/styles.css's identical
+   `.react-calendar-heatmap .color-*` rules — that library stylesheet is
+   imported inside HeatmapGrid.tsx and loads after this file, so on a
+   specificity tie it would otherwise win the cascade. */
+svg.react-calendar-heatmap .color-empty {
+  fill: var(--kovu-bone);
+}
+svg.react-calendar-heatmap .color-scale-1 {
+  fill: #cddbb0;
+}
+svg.react-calendar-heatmap .color-scale-2 {
+  fill: #9db571;
+}
+svg.react-calendar-heatmap .color-scale-3 {
+  fill: var(--kovu-green);
+}
+svg.react-calendar-heatmap .color-scale-4 {
+  fill: var(--kovu-dusk);
+}
+svg.react-calendar-heatmap rect {
+  rx: 0;
+  stroke: var(--kovu-navy);
+  stroke-width: 1px;
+}
+
+.trail-track {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  position: relative;
+  padding-top: 20px;
+}
+
+.trail-tile {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--kovu-navy);
+  background: var(--kovu-green);
+}
+
+.trail-tile[data-tile-kind="checkpoint"] {
+  background: var(--kovu-cat-learning, #3a6ea5);
+}
+
+.trail-tile[data-tile-kind="flag"] {
+  background: var(--kovu-gold);
+}
+
+.trail-marker {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 14px;
 }

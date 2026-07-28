@@ -30,4 +30,21 @@ describe("HabitCard", () => {
     fireEvent.click(screen.getByRole("button", { name: /checked in/i }));
     expect(onCheckOut).toHaveBeenCalledWith("h1");
   });
+
+  it("passes the habit's point value to the check-in button", () => {
+    render(<HabitCard habit={habit} onCheckIn={() => {}} onCheckOut={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: /check in/i }));
+    expect(screen.getByTestId("points-pop")).toHaveTextContent("+5 pts");
+  });
+
+  it("shows a streak flame icon instead of an emoji", () => {
+    render(<HabitCard habit={habit} onCheckIn={() => {}} onCheckOut={() => {}} />);
+    expect(screen.getByTestId("streak-flame")).toBeInTheDocument();
+    expect(screen.queryByText(/🔥/)).not.toBeInTheDocument();
+  });
+
+  it("wraps content in a PixelCard", () => {
+    const { container } = render(<HabitCard habit={habit} onCheckIn={() => {}} onCheckOut={() => {}} />);
+    expect(container.querySelector(".pixel-card")).toBeInTheDocument();
+  });
 });

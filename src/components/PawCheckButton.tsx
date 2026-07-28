@@ -1,41 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { CheckInBurst } from "./CheckInBurst";
 
 interface PawCheckButtonProps {
   checked: boolean;
+  pointValue: number;
   onCheckIn: () => void;
   onCheckOut: () => void;
 }
 
-const CONFETTI_COLORS = ["#f87171", "#fbbf24", "#34d399", "#60a5fa", "#a78bfa", "#f472b6"];
-
-interface Particle {
-  id: number;
-  color: string;
-  tx: number;
-  ty: number;
-}
-
-function makeParticles(count = 10): Particle[] {
-  return Array.from({ length: count }, (_, i) => {
-    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-    // Must clear the button's own radius (~23px) before the burst midpoint,
-    // or the opaque circle paints over the particles for their whole flight.
-    const distance = 32 + Math.random() * 22;
-    return {
-      id: i,
-      color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-      tx: Math.cos(angle) * distance,
-      ty: Math.sin(angle) * distance,
-    };
-  });
-}
-
-export function PawCheckButton({ checked, onCheckIn, onCheckOut }: PawCheckButtonProps) {
+export function PawCheckButton({ checked, pointValue, onCheckIn, onCheckOut }: PawCheckButtonProps) {
   const [pressed, setPressed] = useState(false);
   const [popping, setPopping] = useState(false);
-  const [particles, setParticles] = useState<Particle[]>([]);
+  const [burstKey, setBurstKey] = useState(0);
 
   function handleClick() {
     if (checked) {
@@ -44,20 +22,13 @@ export function PawCheckButton({ checked, onCheckIn, onCheckOut }: PawCheckButto
     }
     onCheckIn();
     setPopping(true);
-    setParticles(makeParticles());
+    setBurstKey((k) => k + 1);
     window.setTimeout(() => setPopping(false), 400);
-    window.setTimeout(() => setParticles([]), 650);
   }
 
   return (
     <span className="relative inline-flex items-center justify-center">
-      {particles.map((p) => (
-        <span
-          key={p.id}
-          className="confetti-particle z-10"
-          style={{ backgroundColor: p.color, "--tx": `${p.tx}px`, "--ty": `${p.ty}px` } as React.CSSProperties}
-        />
-      ))}
+      <CheckInBurst points={pointValue} burstKey={burstKey} />
       <button
         type="button"
         aria-label={checked ? "Checked in — tap to undo" : "Check in"}
@@ -66,10 +37,8 @@ export function PawCheckButton({ checked, onCheckIn, onCheckOut }: PawCheckButto
         onPointerUp={() => setPressed(false)}
         onPointerLeave={() => setPressed(false)}
         onClick={handleClick}
-        className={`relative z-0 rounded-full p-2.5 transition-transform duration-150 ease-out ${
-          pressed ? "scale-75" : "scale-100"
-        } ${popping ? "paw-pop" : ""} ${
-          checked ? "bg-emerald-600" : "bg-gray-700 hover:bg-gray-600"
+        className={`relative z-0 paw-btn ${pressed ? "paw-btn--pressed" : ""} ${popping ? "paw-pop" : ""} ${
+          checked ? "paw-btn--checked" : ""
         }`}
       >
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">

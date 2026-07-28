@@ -38,7 +38,7 @@ export function HabitList() {
     // the real protection, but avoid firing an unnecessary no-op call too.
     if (checkedInTodayIds.has(habitId)) return;
     // Optimistic: flip the button instantly rather than waiting on the
-    // Firestore round-trip, so the press/pop/confetti animation and the
+    // Firestore round-trip, so the press/pop/pixel-burst animation and the
     // color change happen together. reload() (in `finally`) reconciles
     // with the server afterward — including rolling this back if the
     // write actually failed.
