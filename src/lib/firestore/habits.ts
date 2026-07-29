@@ -14,10 +14,12 @@ import type { Habit, HabitCheckIn, CategoryId, HabitKind } from "@/lib/types";
 
 const HABITS_COLLECTION = "habits";
 const CHECKINS_COLLECTION = "checkIns";
+const DEFAULT_HABIT_ICON = "⭐";
 
 export interface CreateHabitInput {
   categoryId: CategoryId;
   name: string;
+  icon?: string;
   kind: HabitKind;
   pointValue: number;
   reminderTime: string | null;
@@ -30,6 +32,7 @@ export async function createHabit(input: CreateHabitInput): Promise<Habit> {
     id: ref.id,
     categoryId: input.categoryId,
     name: input.name,
+    icon: input.icon ?? DEFAULT_HABIT_ICON,
     kind: input.kind,
     pointValue: input.pointValue,
     reminderTime: input.reminderTime,

@@ -9,10 +9,13 @@
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
 import { createHabit, checkInHabit } from "./habits";
+import { resetEmulatorProject } from "./testUtils/emulator";
 
 describe("habits Firestore module", () => {
-  beforeAll(() => {
+  beforeAll(async () => {
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = "demo-kovu-habits";
     process.env.FIRESTORE_EMULATOR_HOST = "localhost:8080";
+    await resetEmulatorProject("demo-kovu-habits");
   });
 
   it("creates a habit with zeroed streaks", async () => {
@@ -26,6 +29,29 @@ describe("habits Firestore module", () => {
     expect(habit.currentStreak).toBe(0);
     expect(habit.longestStreak).toBe(0);
     expect(habit.id).toBeTruthy();
+  });
+
+  it("creates a habit with the given icon", async () => {
+    const habit = await createHabit({
+      categoryId: "health",
+      name: "Drink water",
+      icon: "💧",
+      kind: "positive",
+      pointValue: 5,
+      reminderTime: null,
+    });
+    expect(habit.icon).toBe("💧");
+  });
+
+  it("defaults the icon when none is given", async () => {
+    const habit = await createHabit({
+      categoryId: "health",
+      name: "Stretch",
+      kind: "positive",
+      pointValue: 5,
+      reminderTime: null,
+    });
+    expect(habit.icon).toBe("⭐");
   });
 
   it("checking in updates the habit's current streak to 1", async () => {

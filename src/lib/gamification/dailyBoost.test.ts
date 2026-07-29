@@ -6,6 +6,7 @@ function habit(overrides: Partial<Habit> = {}): Habit {
     id: "h1",
     categoryId: "health",
     name: "Walk",
+    icon: "🐾",
     kind: "positive",
     pointValue: 5,
     reminderTime: null,

@@ -6,6 +6,7 @@ function habit(id: string, currentStreak: number): Habit {
     id,
     categoryId: "health",
     name: id,
+    icon: "🐾",
     kind: "positive",
     pointValue: 5,
     reminderTime: null,

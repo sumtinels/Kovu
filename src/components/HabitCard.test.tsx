@@ -3,7 +3,7 @@ import { HabitCard } from "./HabitCard";
 import type { Habit } from "@/lib/types";
 
 const habit: Habit = {
-  id: "h1", categoryId: "health", name: "Drink water", kind: "positive",
+  id: "h1", categoryId: "health", name: "Drink water", icon: "💧", kind: "positive",
   pointValue: 5, reminderTime: null, currentStreak: 3, longestStreak: 5,
   createdAt: "2026-01-01T00:00:00.000Z",
 };

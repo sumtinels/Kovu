@@ -20,6 +20,7 @@ export interface Habit {
   id: string;
   categoryId: CategoryId;
   name: string;
+  icon: string; // emoji, e.g. "💧" — MVP placeholder icon system
   kind: HabitKind;
   pointValue: number;
   reminderTime: string | null; // "HH:MM" 24hr, or null for no reminder
