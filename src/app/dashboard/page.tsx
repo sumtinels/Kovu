@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { collection, getDocs } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
 import { ensureAnonymousAuth } from "@/lib/firebase/ensureAnonymousAuth";
@@ -62,9 +63,14 @@ export default function DashboardPage() {
 
   return (
     <main className="w-full max-w-2xl mx-auto p-6 flex flex-col gap-8 pb-24">
-      <section className="flex items-center gap-3">
-        <MascotCompanion stage={stage} mood={mood} size={48} neglectedCategory={neglected} />
-        <span className="text-sm text-gray-500">Kovu is watching your progress</span>
+      <section className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <MascotCompanion stage={stage} mood={mood} size={48} neglectedCategory={neglected} />
+          <span className="text-sm text-gray-500">Kovu is watching your progress</span>
+        </div>
+        <Link href="/tasks" className="pixel-font text-xs underline whitespace-nowrap">
+          One-off tasks →
+        </Link>
       </section>
 
       <section>

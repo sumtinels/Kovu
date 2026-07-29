@@ -5,7 +5,9 @@ import { collection, getDocs, query, where } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
 import { ensureAnonymousAuth } from "@/lib/firebase/ensureAnonymousAuth";
 import { performCheckIn, performCheckOut } from "@/lib/firestore/checkInFlow";
+import { createHabit, type CreateHabitInput } from "@/lib/firestore/habits";
 import { getCurrentAppDate } from "@/lib/appDate";
+import { AddHabitForm } from "./AddHabitForm";
 import { HabitCard } from "./HabitCard";
 import type { Habit, HabitCheckIn } from "@/lib/types";
 
@@ -64,17 +66,25 @@ export function HabitList() {
     }
   }
 
+  async function handleCreateHabit(input: CreateHabitInput) {
+    await createHabit(input);
+    await reload();
+  }
+
   return (
-    <div className="flex flex-col gap-3">
-      {habits.map((habit) => (
-        <HabitCard
-          key={habit.id}
-          habit={habit}
-          onCheckIn={handleCheckIn}
-          onCheckOut={handleCheckOut}
-          checkedInToday={checkedInTodayIds.has(habit.id)}
-        />
-      ))}
+    <div className="flex flex-col gap-4">
+      <AddHabitForm onSubmit={handleCreateHabit} />
+      <div className="flex flex-col gap-3">
+        {habits.map((habit) => (
+          <HabitCard
+            key={habit.id}
+            habit={habit}
+            onCheckIn={handleCheckIn}
+            onCheckOut={handleCheckOut}
+            checkedInToday={checkedInTodayIds.has(habit.id)}
+          />
+        ))}
+      </div>
     </div>
   );
 }

@@ -10,8 +10,8 @@ interface Tab {
 }
 
 const TABS: Tab[] = [
-  { href: "/", label: "Home", glyph: "🐾" },
-  { href: "/tasks", label: "Tasks", glyph: "✓" },
+  { href: "/", label: "Home", glyph: "🏠" },
+  { href: "/habits", label: "Habits", glyph: "🐾" },
   { href: "/dashboard", label: "Dashboard", glyph: "🚩" },
   { href: "/profile", label: "Profile", glyph: "👤" },
   { href: "/settings", label: "Settings", glyph: "⚙" },

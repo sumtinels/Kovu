@@ -24,7 +24,7 @@ describe("BottomNav", () => {
     mockUsePathname.mockReturnValue("/");
     render(<BottomNav />);
     expect(screen.getByRole("link", { name: /home/i })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: /tasks/i })).toHaveAttribute("href", "/tasks");
+    expect(screen.getByRole("link", { name: /habits/i })).toHaveAttribute("href", "/habits");
     expect(screen.getByRole("link", { name: /dashboard/i })).toHaveAttribute("href", "/dashboard");
     expect(screen.getByRole("link", { name: /profile/i })).toHaveAttribute("href", "/profile");
     expect(screen.getByRole("link", { name: /settings/i })).toHaveAttribute("href", "/settings");

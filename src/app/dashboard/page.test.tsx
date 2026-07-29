@@ -48,4 +48,9 @@ describe("DashboardPage", () => {
     });
     expect(screen.getByTestId("mascot-sprite")).toHaveAttribute("data-mood", "energetic");
   });
+
+  it("links to one-off tasks, now that Tasks is off the main nav", () => {
+    render(<DashboardPage />);
+    expect(screen.getByRole("link", { name: /one-off tasks/i })).toHaveAttribute("href", "/tasks");
+  });
 });
