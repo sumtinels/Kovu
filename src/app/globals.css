@@ -347,3 +347,34 @@ svg.react-calendar-heatmap {
   transform: translateX(-50%);
   font-size: 14px;
 }
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: var(--kovu-dusk);
+  border-top: 2px solid var(--kovu-navy);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 10;
+}
+
+.bottom-nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  color: var(--kovu-bone);
+  font-size: 0.7rem;
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+.bottom-nav-tab-active {
+  color: var(--kovu-gold);
+  opacity: 1;
+  box-shadow: inset 0 2px 0 var(--kovu-gold);
+}

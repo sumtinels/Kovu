@@ -4,6 +4,9 @@ import RootLayout from "./layout";
 jest.mock("@/components/FirebaseAuthBootstrap", () => ({
   FirebaseAuthBootstrap: () => null,
 }));
+jest.mock("@/components/BottomNav", () => ({
+  BottomNav: () => null,
+}));
 jest.mock("@serwist/turbopack/react", () => ({
   SerwistProvider: ({ children }: { children: React.ReactNode }) => children,
 }));
