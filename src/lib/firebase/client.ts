@@ -7,17 +7,21 @@ import {
   type Firestore,
 } from "firebase/firestore";
 
-const firebaseConfig: FirebaseOptions = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  // Falls back to a "demo-" project id so the Firestore emulator (which
-  // requires no real credentials for demo projects) works out of the box
-  // in tests/local dev when NEXT_PUBLIC_FIREBASE_PROJECT_ID isn't set.
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "demo-kovu",
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-};
+function getFirebaseConfig(): FirebaseOptions {
+  return {
+    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+    // Falls back to a "demo-" project id so the Firestore emulator (which
+    // requires no real credentials for demo projects) works out of the box
+    // in tests/local dev when NEXT_PUBLIC_FIREBASE_PROJECT_ID isn't set.
+    // Read lazily (not at module load) so tests can set a unique project id
+    // per file, isolating them from each other in the shared emulator.
+    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "demo-kovu",
+    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  };
+}
 
 let appSingleton: FirebaseApp | null = null;
 let firestoreSingleton: Firestore | null = null;
@@ -26,7 +30,7 @@ let firestoreSingleton: Firestore | null = null;
 // — see its file comment for why firebase/auth must never be imported here).
 export function getFirebaseApp(): FirebaseApp {
   if (!appSingleton) {
-    appSingleton = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    appSingleton = getApps().length ? getApps()[0] : initializeApp(getFirebaseConfig());
   }
   return appSingleton;
 }

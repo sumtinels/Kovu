@@ -9,10 +9,13 @@
 import { createTaskItem, toggleTaskDone } from "./tasks";
 import { getUserProgress } from "./userProgress";
 import { computeBonusPoints } from "@/lib/gamification/bonusTasks";
+import { resetEmulatorProject } from "./testUtils/emulator";
 
 describe("tasks Firestore module", () => {
-  beforeAll(() => {
+  beforeAll(async () => {
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = "demo-kovu-tasks";
     process.env.FIRESTORE_EMULATOR_HOST = "localhost:8080";
+    await resetEmulatorProject("demo-kovu-tasks");
   });
 
   it("creates a task item that starts undone", async () => {

@@ -7,6 +7,9 @@ jest.mock("@/components/FirebaseAuthBootstrap", () => ({
 jest.mock("@/components/BottomNav", () => ({
   BottomNav: () => null,
 }));
+jest.mock("@/components/AppHeader", () => ({
+  AppHeader: () => null,
+}));
 jest.mock("@serwist/turbopack/react", () => ({
   SerwistProvider: ({ children }: { children: React.ReactNode }) => children,
 }));

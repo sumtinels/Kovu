@@ -8,10 +8,13 @@
  */
 import { getDailyBoost, getOrCreateDailyBoost } from "./dailyBoost";
 import { createHabit } from "./habits";
+import { resetEmulatorProject } from "./testUtils/emulator";
 
 describe("dailyBoost Firestore module", () => {
-  beforeAll(() => {
+  beforeAll(async () => {
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = "demo-kovu-dailyboost";
     process.env.FIRESTORE_EMULATOR_HOST = "localhost:8080";
+    await resetEmulatorProject("demo-kovu-dailyboost");
   });
 
   it("returns null for a date with no boost yet", async () => {

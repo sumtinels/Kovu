@@ -7,10 +7,13 @@
  * environment instead.
  */
 import { getUserProgress, saveUserProgress } from "./userProgress";
+import { resetEmulatorProject } from "./testUtils/emulator";
 
 describe("UserProgress persistence", () => {
-  beforeAll(() => {
+  beforeAll(async () => {
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = "demo-kovu-userprogress";
     process.env.FIRESTORE_EMULATOR_HOST = "localhost:8080";
+    await resetEmulatorProject("demo-kovu-userprogress");
   });
 
   it("returns a zeroed default when no progress doc exists yet", async () => {

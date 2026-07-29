@@ -40,14 +40,22 @@ export function AddHabitForm({ onSubmit }: AddHabitFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-2">
+    <form onSubmit={handleSubmit} className="pixel-card pixel-border flex flex-col gap-3">
+      <h2 className="pixel-font text-sm uppercase">New Habit</h2>
+      <label className="pixel-font text-xs uppercase opacity-80" htmlFor="habit-name-input">
+        Name
+      </label>
       <input
+        id="habit-name-input"
         aria-label="Habit name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="New habit"
+        placeholder="e.g. Feed the cat"
+        className="pixel-border-sm px-2 py-2"
+        style={{ background: "var(--kovu-bone)" }}
       />
-      <div role="group" aria-label="Icon" className="flex flex-wrap gap-1">
+      <p className="pixel-font text-xs uppercase opacity-80">Icon</p>
+      <div role="group" aria-label="Icon" className="flex flex-wrap gap-2">
         {ICONS.map((emoji) => (
           <button
             key={emoji}
@@ -55,15 +63,25 @@ export function AddHabitForm({ onSubmit }: AddHabitFormProps) {
             aria-label={`Icon ${emoji}`}
             aria-pressed={icon === emoji}
             onClick={() => setIcon(emoji)}
+            className="pixel-border-sm flex items-center justify-center"
+            style={{
+              width: 34,
+              height: 34,
+              fontSize: 16,
+              background: icon === emoji ? "var(--kovu-gold)" : "var(--kovu-bone)",
+            }}
           >
             {emoji}
           </button>
         ))}
       </div>
+      <p className="pixel-font text-xs uppercase opacity-80">Category</p>
       <select
         aria-label="Category"
         value={categoryId}
         onChange={(e) => setCategoryId(e.target.value as CategoryId)}
+        className="pixel-border-sm px-2 py-2"
+        style={{ background: "var(--kovu-bone)" }}
       >
         {CATEGORY_SEED.map((c) => (
           <option key={c.id} value={c.id}>
@@ -71,8 +89,8 @@ export function AddHabitForm({ onSubmit }: AddHabitFormProps) {
           </option>
         ))}
       </select>
-      <div role="group" aria-label="Habit kind">
-        <label>
+      <div role="group" aria-label="Habit kind" className="pixel-font text-xs flex gap-4">
+        <label className="flex items-center gap-1">
           <input
             type="radio"
             name="kind"
@@ -81,7 +99,7 @@ export function AddHabitForm({ onSubmit }: AddHabitFormProps) {
           />
           Positive
         </label>
-        <label>
+        <label className="flex items-center gap-1">
           <input
             type="radio"
             name="kind"
@@ -91,15 +109,24 @@ export function AddHabitForm({ onSubmit }: AddHabitFormProps) {
           Avoidance
         </label>
       </div>
+      <p className="pixel-font text-xs uppercase opacity-80">Point value</p>
       <input
         aria-label="Point value"
         type="number"
         min={1}
         value={pointValue}
         onChange={(e) => setPointValue(Number(e.target.value))}
+        className="pixel-border-sm px-2 py-2"
+        style={{ background: "var(--kovu-bone)" }}
       />
-      {error && <p role="alert">{error}</p>}
-      <button type="submit">Add habit</button>
+      {error && (
+        <p role="alert" className="pixel-font text-xs" style={{ color: "var(--kovu-feedback-danger)" }}>
+          {error}
+        </p>
+      )}
+      <button type="submit" className="pixel-btn pixel-btn--success w-full">
+        Add habit
+      </button>
     </form>
   );
 }

@@ -74,7 +74,7 @@ export default function DashboardPage() {
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold mb-2">Milestones</h2>
+        <h2 className="pixel-font text-sm uppercase mb-3">Milestones</h2>
         {milestones.map((m) => {
           const progress = computeMilestoneProgress(m, habitsById);
           return (
@@ -89,7 +89,7 @@ export default function DashboardPage() {
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold mb-2">Points over time</h2>
+        <h2 className="pixel-font text-sm uppercase mb-3">Points over time</h2>
         <PointsTrendChart data={trendData} />
       </section>
     </main>

@@ -2,6 +2,7 @@ import { SerwistProvider } from "@serwist/turbopack/react";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
 import { FirebaseAuthBootstrap } from "@/components/FirebaseAuthBootstrap";
+import { AppHeader } from "@/components/AppHeader";
 import { BottomNav } from "@/components/BottomNav";
 import "./globals.css";
 
@@ -43,6 +44,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <FirebaseAuthBootstrap />
+        <AppHeader />
         <SerwistProvider swUrl="/serwist/sw.js">{children}</SerwistProvider>
         <BottomNav />
       </body>

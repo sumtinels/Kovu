@@ -34,8 +34,8 @@ export function HabitCard({ habit, onCheckIn, onCheckOut, checkedInToday = false
           </p>
           <span
             data-testid="habit-category-chip"
-            className="pixel-font inline-block mt-1"
-            style={{ background: categoryColor, color: "#fff", fontSize: 8, padding: "2px 6px" }}
+            className="category-chip inline-block mt-1"
+            style={{ background: categoryColor }}
           >
             {categoryName}
           </span>

@@ -41,15 +41,28 @@ export function PawCheckButton({ checked, pointValue, onCheckIn, onCheckOut }: P
           checked ? "paw-btn--checked" : ""
         }`}
       >
-        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-          <g fill={checked ? "white" : "none"} stroke="white" strokeWidth={checked ? 0 : 1.6}>
-            <ellipse cx="12" cy="16" rx="6" ry="5" />
-            <circle cx="5" cy="9" r="2.3" />
-            <circle cx="9" cy="5.2" r="2.4" />
-            <circle cx="15" cy="5.2" r="2.4" />
-            <circle cx="19" cy="9" r="2.3" />
-          </g>
-        </svg>
+        {checked ? (
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline
+              points="5,13 10,18 19,7"
+              fill="none"
+              stroke="white"
+              strokeWidth={3}
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+          </svg>
+        ) : (
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+            <g fill="none" stroke="var(--kovu-navy)" strokeWidth={1.6}>
+              <ellipse cx="12" cy="16" rx="6" ry="5" />
+              <circle cx="5" cy="9" r="2.3" />
+              <circle cx="9" cy="5.2" r="2.4" />
+              <circle cx="15" cy="5.2" r="2.4" />
+              <circle cx="19" cy="9" r="2.3" />
+            </g>
+          </svg>
+        )}
       </button>
     </span>
   );

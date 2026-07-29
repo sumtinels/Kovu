@@ -37,13 +37,47 @@
 }
 
 body {
-  background: var(--background);
-  background-image:
-    repeating-linear-gradient(45deg, var(--kovu-stripe) 0 2px, transparent 2px 24px),
-    repeating-linear-gradient(-45deg, var(--kovu-stripe) 0 2px, transparent 2px 24px);
-  color: var(--foreground);
+  background: var(--kovu-bone);
+  color: var(--kovu-navy);
   font-family: Arial, Helvetica, sans-serif;
   min-height: 100vh;
+}
+
+.pixel-font {
+  font-family: var(--font-pixel), monospace;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--kovu-navy);
+  border-bottom: 3px solid var(--kovu-navy);
+  padding: 14px 16px;
+}
+
+.app-header-logo {
+  font-family: var(--font-pixel), monospace;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--kovu-gold);
+  text-decoration: none;
+}
+
+.app-header-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-pixel), monospace;
+  font-size: 11px;
+  color: var(--kovu-bone);
+}
+
+.app-header-points {
+  color: var(--kovu-gold);
 }
 
 .pixel-border {
@@ -86,6 +120,16 @@ body {
   padding: 12px 16px;
 }
 
+.category-chip {
+  font-family: var(--font-pixel), monospace;
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border: 1px solid var(--kovu-navy);
+  color: var(--kovu-navy);
+}
+
 .pixel-checkbox-row {
   display: inline-flex;
   align-items: center;
@@ -113,7 +157,7 @@ body {
 .paw-btn {
   border: 3px solid var(--kovu-navy);
   box-shadow: 3px 3px 0 var(--kovu-navy);
-  background: var(--kovu-dusk);
+  background: var(--kovu-gold);
   padding: 10px;
   cursor: pointer;
   transition: transform 90ms steps(3), box-shadow 90ms steps(3);
@@ -342,18 +386,47 @@ svg.react-calendar-heatmap {
 }
 
 .trail-tile {
-  width: 18px;
-  height: 18px;
-  border: 1px solid var(--kovu-navy);
-  background: var(--kovu-green);
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid var(--kovu-navy);
+  background: var(--kovu-bone);
 }
 
 .trail-tile[data-tile-kind="checkpoint"] {
-  background: var(--kovu-cat-learning, #3a6ea5);
+  background: var(--kovu-green);
 }
 
 .trail-tile[data-tile-kind="flag"] {
+  background: var(--kovu-burnt);
+}
+
+.levelup-screen {
+  min-height: 100vh;
   background: var(--kovu-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.levelup-title {
+  font-family: var(--font-pixel), monospace;
+  font-size: 22px;
+  color: var(--kovu-bone);
+  letter-spacing: 2px;
+}
+
+.levelup-points-pill {
+  font-family: var(--font-pixel), monospace;
+  font-size: 14px;
+  background: var(--kovu-bone);
+  color: var(--kovu-navy);
+  border: 3px solid var(--kovu-navy);
+  box-shadow: 3px 3px 0 var(--kovu-navy);
+  padding: 8px 18px;
 }
 
 .trail-marker {
@@ -369,27 +442,35 @@ svg.react-calendar-heatmap {
   left: 0;
   right: 0;
   display: flex;
-  background: var(--kovu-dusk);
-  border-top: 2px solid var(--kovu-navy);
-  padding-bottom: env(safe-area-inset-bottom);
+  gap: 3px;
+  background: var(--kovu-bone);
+  border-top: 3px solid var(--kovu-navy);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  overflow-x: auto;
   z-index: 10;
 }
 
 .bottom-nav-tab {
-  flex: 1;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 8px 4px;
-  color: var(--kovu-bone);
-  font-size: 0.7rem;
+  padding: 6px 8px;
+  color: var(--kovu-navy);
+  font-family: var(--font-pixel), monospace;
+  font-size: 0.5rem;
+  text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   opacity: 0.7;
+  border: 2px solid transparent;
 }
 
 .bottom-nav-tab-active {
-  color: var(--kovu-gold);
+  color: var(--kovu-navy);
   opacity: 1;
-  box-shadow: inset 0 2px 0 var(--kovu-gold);
+  background: var(--kovu-gold);
+  border: 2px solid var(--kovu-navy);
+  box-shadow: 2px 2px 0 var(--kovu-navy);
 }

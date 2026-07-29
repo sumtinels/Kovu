@@ -40,9 +40,9 @@ export default function KovuPage() {
         ← Home
       </Link>
       <MascotCompanion stage={stage} mood="content" size={256} justLeveledUp={justLeveledUp} />
-      <div className="pixel-font text-center flex flex-col gap-2">
-        <p data-testid="kovu-level">Level {progress.overallLevel}</p>
-        <p data-testid="kovu-points">{progress.totalPoints} pts</p>
+      <div className="pixel-card pixel-border pixel-font text-center flex flex-col gap-2">
+        <p data-testid="kovu-level" className="text-lg">Level {progress.overallLevel}</p>
+        <p data-testid="kovu-points" className="text-xs opacity-80">{progress.totalPoints} pts</p>
       </div>
     </main>
   );
