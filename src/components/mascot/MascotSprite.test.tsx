@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MascotSprite } from "./MascotSprite";
-import { MASCOT_SPRITE_SHEETS, LEVEL_UP_SPRITE_SHEETS } from "./mascotSpriteSheets";
+import { LEVEL_UP_SPRITE_SHEETS } from "./mascotSpriteSheets";
 
 describe("MascotSprite", () => {
   it("renders with the stage and mood reflected in data attributes", () => {
@@ -10,40 +10,26 @@ describe("MascotSprite", () => {
     expect(sprite).toHaveAttribute("data-mood", "energetic");
   });
 
-  it("uses the idle sprite sheet for the given stage/mood by default", () => {
+  it("shows the mascot emoji", () => {
     render(<MascotSprite stage="young_lion" mood="sleepy" />);
-    const sprite = screen.getByTestId("mascot-sprite");
-    expect(sprite).toHaveStyle({
-      backgroundImage: `url(${MASCOT_SPRITE_SHEETS.young_lion.sleepy.idle.src})`,
-    });
+    expect(screen.getByTestId("mascot-sprite")).toHaveTextContent("🦁");
   });
 
-  it("switches to the reaction sprite sheet when reacting is true", () => {
-    render(<MascotSprite stage="cub" mood="content" reacting />);
-    const sprite = screen.getByTestId("mascot-sprite");
-    expect(sprite).toHaveStyle({
-      backgroundImage: `url(${MASCOT_SPRITE_SHEETS.cub.content.reaction.src})`,
-    });
-  });
-
-  it("applies pixelated image rendering", () => {
+  it("does not play a pop animation by default", () => {
     render(<MascotSprite stage="cub" mood="content" />);
-    expect(screen.getByTestId("mascot-sprite")).toHaveStyle({ imageRendering: "pixelated" });
+    expect(screen.getByTestId("mascot-sprite")).not.toHaveClass("mascot-pop");
   });
 
-  it("uses the levelUpSheet when provided, overriding idle/reaction lookup", () => {
+  it("plays a one-shot pop animation when reacting is true", () => {
+    render(<MascotSprite stage="cub" mood="content" reacting />);
+    expect(screen.getByTestId("mascot-sprite")).toHaveClass("mascot-pop");
+  });
+
+  it("plays a one-shot pop animation when a levelUpSheet is provided", () => {
     render(
-      <MascotSprite
-        stage="young_lion"
-        mood="content"
-        reacting
-        levelUpSheet={LEVEL_UP_SPRITE_SHEETS.young_lion}
-      />,
+      <MascotSprite stage="young_lion" mood="content" levelUpSheet={LEVEL_UP_SPRITE_SHEETS.young_lion} />,
     );
-    const sprite = screen.getByTestId("mascot-sprite");
-    expect(sprite).toHaveStyle({
-      backgroundImage: `url(${LEVEL_UP_SPRITE_SHEETS.young_lion.src})`,
-    });
+    expect(screen.getByTestId("mascot-sprite")).toHaveClass("mascot-pop");
   });
 
   it("calls onTap when clicked", () => {

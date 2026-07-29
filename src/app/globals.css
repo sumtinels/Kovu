@@ -1,8 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
   --kovu-gold: #e0a548;
   --kovu-burnt: #c4652b;
   --kovu-green: #5b7b3c;
@@ -10,6 +8,10 @@
   --kovu-navy: #1a1224;
   --kovu-bone: #f4e8c8;
   --kovu-amber: #b8863a;
+  --kovu-stripe: #33254a;
+
+  --background: var(--kovu-dusk);
+  --foreground: var(--kovu-bone);
 
   --kovu-cat-health: var(--kovu-green);
   --kovu-cat-learning: #3a6ea5;
@@ -34,17 +36,14 @@
   --font-pixel: var(--font-press-start-2p);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
+  background-image:
+    repeating-linear-gradient(45deg, var(--kovu-stripe) 0 2px, transparent 2px 24px),
+    repeating-linear-gradient(-45deg, var(--kovu-stripe) 0 2px, transparent 2px 24px);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
 }
 
 .pixel-border {
@@ -143,6 +142,22 @@ body {
 
 .paw-pop {
   animation: paw-pop 380ms steps(6);
+}
+
+@keyframes mascot-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.mascot-pop {
+  animation: mascot-pop 500ms steps(6) 1;
 }
 
 @keyframes square-burst {

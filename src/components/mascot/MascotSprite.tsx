@@ -2,7 +2,13 @@
 
 import type { CSSProperties } from "react";
 import type { MascotMood, MascotStage } from "@/lib/mascot/mascotState";
-import { MASCOT_SPRITE_SHEETS, type SpriteSheetMeta } from "./mascotSpriteSheets";
+import type { SpriteSheetMeta } from "./mascotSpriteSheets";
+
+const STAGE_EMOJI: Record<MascotStage, string> = {
+  cub: "🦁",
+  young_lion: "🦁",
+  maned_adult: "🦁",
+};
 
 interface MascotSpriteProps {
   stage: MascotStage;
@@ -14,19 +20,17 @@ interface MascotSpriteProps {
 }
 
 export function MascotSprite({ stage, mood, size = 128, reacting = false, levelUpSheet, onTap }: MascotSpriteProps) {
-  const sheets = MASCOT_SPRITE_SHEETS[stage][mood];
-  const sheet = levelUpSheet ?? (reacting ? sheets.reaction : sheets.idle);
+  const isLevelUp = Boolean(levelUpSheet);
+  const popping = reacting || isLevelUp;
 
   const style: CSSProperties = {
     width: size,
     height: size,
-    backgroundImage: `url(${sheet.src})`,
-    backgroundSize: `${sheet.frameCount * 100}% 100%`,
-    backgroundRepeat: "no-repeat",
-    imageRendering: "pixelated",
-    animation: `sprite-play ${(sheet.frameCount * sheet.stepMs) / 1000}s steps(${sheet.frameCount - 1}) ${
-      reacting ? "1" : "infinite"
-    }`,
+    fontSize: size * (isLevelUp ? 0.7 : 0.6),
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    lineHeight: 1,
     cursor: onTap ? "pointer" : undefined,
   };
 
@@ -38,7 +42,10 @@ export function MascotSprite({ stage, mood, size = 128, reacting = false, levelU
       role="img"
       aria-label={`Kovu the ${stage.replace("_", " ")}, feeling ${mood}`}
       style={style}
+      className={popping ? "mascot-pop" : undefined}
       onClick={onTap}
-    />
+    >
+      {STAGE_EMOJI[stage]}
+    </div>
   );
 }

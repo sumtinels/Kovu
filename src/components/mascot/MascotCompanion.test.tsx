@@ -1,6 +1,5 @@
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { MascotCompanion } from "./MascotCompanion";
-import { LEVEL_UP_SPRITE_SHEETS } from "./mascotSpriteSheets";
 
 describe("MascotCompanion", () => {
   beforeEach(() => {
@@ -43,20 +42,14 @@ describe("MascotCompanion", () => {
     expect(screen.queryByTestId("mascot-levelup-banner")).not.toBeInTheDocument();
   });
 
-  it("plays the dedicated level-up transformation sprite sheet when justLeveledUp is true", () => {
+  it("plays a one-shot pop animation on the sprite when justLeveledUp is true", () => {
     render(<MascotCompanion stage="young_lion" mood="content" justLeveledUp />);
-    const sprite = screen.getByTestId("mascot-sprite");
-    expect(sprite).toHaveStyle({
-      backgroundImage: `url(${LEVEL_UP_SPRITE_SHEETS.young_lion.src})`,
-    });
+    expect(screen.getByTestId("mascot-sprite")).toHaveClass("mascot-pop");
   });
 
-  it("falls back to the generic reaction sheet for the cub stage, which has no level-up sheet", () => {
-    render(<MascotCompanion stage="cub" mood="content" justLeveledUp />);
-    const sprite = screen.getByTestId("mascot-sprite");
-    expect(sprite).not.toHaveStyle({
-      backgroundImage: `url(${LEVEL_UP_SPRITE_SHEETS.young_lion.src})`,
-    });
+  it("does not play a pop animation by default", () => {
+    render(<MascotCompanion stage="young_lion" mood="content" />);
+    expect(screen.getByTestId("mascot-sprite")).not.toHaveClass("mascot-pop");
   });
 
   it("renders the neglected-category badge when a category is provided", () => {
