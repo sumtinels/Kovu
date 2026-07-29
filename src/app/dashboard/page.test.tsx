@@ -19,10 +19,10 @@ jest.mock("firebase/firestore", () => ({
 }));
 
 describe("DashboardPage", () => {
-  it("renders a mini mascot status indicator in a header strip above the heatmap", async () => {
+  it("renders a mini mascot status indicator in a header strip above the milestones", async () => {
     render(<DashboardPage />);
     const sprite = await screen.findByTestId("mascot-sprite");
-    const heading = screen.getByText("Consistency");
+    const heading = screen.getByText("Milestones");
     expect(sprite.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
