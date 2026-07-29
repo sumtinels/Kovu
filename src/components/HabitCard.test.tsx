@@ -47,4 +47,16 @@ describe("HabitCard", () => {
     const { container } = render(<HabitCard habit={habit} onCheckIn={() => {}} onCheckOut={() => {}} />);
     expect(container.querySelector(".pixel-card")).toBeInTheDocument();
   });
+
+  it("shows the habit's icon on its category color", () => {
+    render(<HabitCard habit={habit} onCheckIn={() => {}} onCheckOut={() => {}} />);
+    const icon = screen.getByTestId("habit-icon");
+    expect(icon).toHaveTextContent("💧");
+    expect(icon).toHaveStyle({ background: "#5b7b3c" });
+  });
+
+  it("shows the habit's category name in a chip", () => {
+    render(<HabitCard habit={habit} onCheckIn={() => {}} onCheckOut={() => {}} />);
+    expect(screen.getByTestId("habit-category-chip")).toHaveTextContent("Health");
+  });
 });
