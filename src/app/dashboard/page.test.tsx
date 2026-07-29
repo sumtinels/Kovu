@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import DashboardPage from "./page";
 
 jest.mock("@/lib/firebase/client", () => ({ getFirestoreClient: jest.fn() }));
@@ -10,11 +10,20 @@ jest.mock("firebase/firestore", () => ({
       return Promise.resolve({
         docs: [
           { data: () => ({ id: "a", categoryId: "health", currentStreak: 10 }) },
-          { data: () => ({ id: "b", categoryId: "learning", currentStreak: 0 }) },
+          { data: () => ({ id: "b", categoryId: "learning", currentStreak: 8 }) },
         ],
       });
     }
     return Promise.resolve({ docs: [] });
+  }),
+}));
+jest.mock("@/lib/firestore/userProgress", () => ({
+  getUserProgress: jest.fn().mockResolvedValue({
+    totalPoints: 450,
+    overallLevel: 5,
+    pointsByCategory: {},
+    levelByCategory: {},
+    streakFreezes: 0,
   }),
 }));
 
@@ -30,5 +39,13 @@ describe("DashboardPage", () => {
     render(<DashboardPage />);
     const badge = await screen.findByTestId("neglected-category-badge");
     expect(badge).toHaveAttribute("data-category", "learning");
+  });
+
+  it("derives the mascot's stage and mood from real progress and habit data, not hardcoded values", async () => {
+    render(<DashboardPage />);
+    await waitFor(() => {
+      expect(screen.getByTestId("mascot-sprite")).toHaveAttribute("data-stage", "young_lion");
+    });
+    expect(screen.getByTestId("mascot-sprite")).toHaveAttribute("data-mood", "energetic");
   });
 });
