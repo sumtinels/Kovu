@@ -1,0 +1,16 @@
+// ⚠️ LOCAL EMULATOR / SOURCE-OF-TRUTH FOR DEV — NOT WHAT GETS DEPLOYED.
+// This is the canonical permissive ruleset for local development and tests.
+// `firestore.rules` (what firebase.json actually points at) is a working
+// copy of this file — `firebase deploy` overwrites it with
+// `firestore.prod.rules` first and restores it from here afterward, via the
+// predeploy/postdeploy hooks in firebase.json (scripts/firestore-rules-swap.sh).
+// This means a plain `firebase deploy` can never accidentally ship these
+// permissive rules to production, and there is no manual step to remember.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

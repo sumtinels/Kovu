@@ -7,7 +7,9 @@
   },
   "firestore": {
     "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
+    "indexes": "firestore.indexes.json",
+    "predeploy": ["bash scripts/firestore-rules-swap.sh lock"],
+    "postdeploy": ["bash scripts/firestore-rules-swap.sh unlock"]
   },
   "emulators": {
     "firestore": {

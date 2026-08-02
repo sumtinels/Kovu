@@ -9,13 +9,9 @@
 // single-user personal app but would need real Firebase Auth (tied to the
 // passcode) if Kovu ever became multi-user.
 //
-// To deploy this file (the emulator keeps using the permissive
-// firestore.rules instead):
-//   cp firestore.rules firestore.rules.local-backup
-//   cp firestore.prod.rules firestore.rules
-//   firebase deploy --only firestore:rules
-//   cp firestore.rules.local-backup firestore.rules
-//   rm firestore.rules.local-backup
+// firebase.json's predeploy/postdeploy hooks (scripts/firestore-rules-swap.sh)
+// copy this file into firestore.rules before every deploy and restore the
+// permissive dev rules afterward — no manual swap needed.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {

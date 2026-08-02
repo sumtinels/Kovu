@@ -20,8 +20,11 @@ export function StreakCalendar() {
   }, []);
 
   const today = new Date();
-  const yearAgo = new Date();
-  yearAgo.setFullYear(today.getFullYear() - 1);
+  // A full year of columns squeezes each day down to a few px — squares
+  // that small don't read as anything at a glance. 5 weeks keeps the same
+  // color scale but each square renders large enough to actually see.
+  const recentStart = new Date();
+  recentStart.setDate(today.getDate() - 34);
 
-  return <HeatmapGrid checkIns={checkIns} startDate={yearAgo} endDate={today} />;
+  return <HeatmapGrid checkIns={checkIns} startDate={recentStart} endDate={today} />;
 }
