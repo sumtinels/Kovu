@@ -14,11 +14,28 @@ export interface Category {
   name: string;
 }
 
+export type QuestId =
+  | "morning_ritual"
+  | "train_body"
+  | "learn"
+  | "deep_work"
+  | "grow_brand"
+  | "advance_career"
+  | "reflect_reset";
+
+export interface Quest {
+  id: QuestId;
+  name: string;
+  glyph: string;
+  order: number;
+}
+
 export type HabitKind = "positive" | "avoidance";
 
 export interface Habit {
   id: string;
   categoryId: CategoryId;
+  questId: QuestId | null;
   name: string;
   icon: string; // emoji, e.g. "💧" — MVP placeholder icon system
   kind: HabitKind;
