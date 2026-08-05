@@ -11,6 +11,7 @@ describe("AddHabitForm", () => {
 
     expect(onSubmit).toHaveBeenCalledWith({
       categoryId: "health",
+      questId: null,
       name: "Drink water",
       icon: "💧",
       kind: "positive",
@@ -32,6 +33,7 @@ describe("AddHabitForm", () => {
 
     expect(onSubmit).toHaveBeenCalledWith({
       categoryId: "hygiene",
+      questId: null,
       name: "Skip late snacks",
       icon: "🌱",
       kind: "avoidance",
@@ -48,5 +50,18 @@ describe("AddHabitForm", () => {
 
     expect(screen.getByRole("alert")).toHaveTextContent(/name/i);
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("submits the selected quest", () => {
+    const onSubmit = jest.fn();
+    render(<AddHabitForm onSubmit={onSubmit} />);
+
+    fireEvent.change(screen.getByLabelText("Habit name"), { target: { value: "Drink water" } });
+    fireEvent.change(screen.getByLabelText("Quest"), { target: { value: "morning_ritual" } });
+    fireEvent.click(screen.getByRole("button", { name: /add habit/i }));
+
+    expect(onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ questId: "morning_ritual" })
+    );
   });
 });

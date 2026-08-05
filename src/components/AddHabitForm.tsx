@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import type { CategoryId, HabitKind } from "@/lib/types";
+import type { CategoryId, HabitKind, QuestId } from "@/lib/types";
 import type { CreateHabitInput } from "@/lib/firestore/habits";
 import { CATEGORY_SEED } from "@/lib/seed/categories";
+import { QUEST_SEED } from "@/lib/seed/quests";
 
 const ICONS = ["💧", "📖", "🧘", "🌱", "🚶", "😴", "🍎", "✍️", "🏋️", "🎨"];
 
@@ -15,6 +16,7 @@ export function AddHabitForm({ onSubmit }: AddHabitFormProps) {
   const [name, setName] = useState("");
   const [icon, setIcon] = useState(ICONS[0]);
   const [categoryId, setCategoryId] = useState<CategoryId>(CATEGORY_SEED[0].id);
+  const [questId, setQuestId] = useState<QuestId | null>(null);
   const [kind, setKind] = useState<HabitKind>("positive");
   const [pointValue, setPointValue] = useState(10);
   const [error, setError] = useState<string | null>(null);
@@ -29,6 +31,7 @@ export function AddHabitForm({ onSubmit }: AddHabitFormProps) {
 
     onSubmit({
       categoryId,
+      questId,
       name: name.trim(),
       icon,
       kind,
@@ -86,6 +89,21 @@ export function AddHabitForm({ onSubmit }: AddHabitFormProps) {
         {CATEGORY_SEED.map((c) => (
           <option key={c.id} value={c.id}>
             {c.name}
+          </option>
+        ))}
+      </select>
+      <p className="pixel-font text-xs uppercase opacity-80">Quest</p>
+      <select
+        aria-label="Quest"
+        value={questId ?? ""}
+        onChange={(e) => setQuestId((e.target.value || null) as QuestId | null)}
+        className="pixel-border-sm px-2 py-2"
+        style={{ background: "var(--kovu-bone)" }}
+      >
+        <option value="">None</option>
+        {QUEST_SEED.map((q) => (
+          <option key={q.id} value={q.id}>
+            {q.name}
           </option>
         ))}
       </select>
