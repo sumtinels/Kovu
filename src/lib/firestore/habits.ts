@@ -10,7 +10,7 @@ import {
 } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
 import { computeStreakUpdate } from "@/lib/gamification/streak";
-import type { Habit, HabitCheckIn, CategoryId, HabitKind } from "@/lib/types";
+import type { Habit, HabitCheckIn, CategoryId, HabitKind, QuestId } from "@/lib/types";
 
 const HABITS_COLLECTION = "habits";
 const CHECKINS_COLLECTION = "checkIns";
@@ -18,6 +18,7 @@ const DEFAULT_HABIT_ICON = "⭐";
 
 export interface CreateHabitInput {
   categoryId: CategoryId;
+  questId?: QuestId | null;
   name: string;
   icon?: string;
   kind: HabitKind;
@@ -31,6 +32,7 @@ export async function createHabit(input: CreateHabitInput): Promise<Habit> {
   const habit: Habit = {
     id: ref.id,
     categoryId: input.categoryId,
+    questId: input.questId ?? null,
     name: input.name,
     icon: input.icon ?? DEFAULT_HABIT_ICON,
     kind: input.kind,

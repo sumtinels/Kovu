@@ -54,6 +54,29 @@ describe("habits Firestore module", () => {
     expect(habit.icon).toBe("⭐");
   });
 
+  it("defaults questId to null when none is given", async () => {
+    const habit = await createHabit({
+      categoryId: "health",
+      name: "Stretch",
+      kind: "positive",
+      pointValue: 5,
+      reminderTime: null,
+    });
+    expect(habit.questId).toBeNull();
+  });
+
+  it("persists the given questId", async () => {
+    const habit = await createHabit({
+      categoryId: "health",
+      name: "Drink water",
+      kind: "positive",
+      pointValue: 5,
+      reminderTime: null,
+      questId: "morning_ritual",
+    });
+    expect(habit.questId).toBe("morning_ritual");
+  });
+
   it("checking in updates the habit's current streak to 1", async () => {
     const habit = await createHabit({
       categoryId: "health",
