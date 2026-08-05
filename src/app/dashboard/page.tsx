@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { flushSync } from "react-dom";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { getFirestoreClient } from "@/lib/firebase/client";
 import { ensureAnonymousAuth } from "@/lib/firebase/ensureAnonymousAuth";
@@ -24,12 +23,10 @@ export default function DashboardPage() {
       getDocs(collection(db, "habits")),
       getDocs(query(collection(db, "checkIns"), where("date", "==", today))),
     ]);
-    flushSync(() => {
-      setHabits(habitsSnap.docs.map((d) => d.data() as Habit));
-      setCheckedInTodayIds(
-        new Set(checkInsSnap.docs.map((d) => (d.data() as HabitCheckIn).habitId))
-      );
-    });
+    setHabits(habitsSnap.docs.map((d) => d.data() as Habit));
+    setCheckedInTodayIds(
+      new Set(checkInsSnap.docs.map((d) => (d.data() as HabitCheckIn).habitId))
+    );
   }
 
   useEffect(() => {

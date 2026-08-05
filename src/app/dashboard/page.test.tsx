@@ -72,6 +72,7 @@ describe("DashboardPage (Quests)", () => {
   it("expands a quest's habits on click, and collapses when another is opened", async () => {
     render(<DashboardPage />);
     await waitFor(() => expect(screen.getByText("Morning Ritual")).toBeInTheDocument());
+    await screen.findByText("1/2");
 
     const headers = screen.getAllByTestId("quest-card-header");
     fireEvent.click(headers[0]); // Morning Ritual
