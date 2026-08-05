@@ -35,7 +35,7 @@ export type HabitKind = "positive" | "avoidance";
 export interface Habit {
   id: string;
   categoryId: CategoryId;
-  questId: QuestId | null;
+  questId?: QuestId | null;
   name: string;
   icon: string; // emoji, e.g. "💧" — MVP placeholder icon system
   kind: HabitKind;
