@@ -12,7 +12,7 @@ import { resetEmulatorProject } from "./testUtils/emulator";
 describe("UserProgress persistence", () => {
   beforeAll(async () => {
     process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = "demo-kovu-userprogress";
-    process.env.FIRESTORE_EMULATOR_HOST = "localhost:8080";
+    process.env.FIRESTORE_EMULATOR_HOST = "localhost:8088";
     await resetEmulatorProject("demo-kovu-userprogress");
   });
 

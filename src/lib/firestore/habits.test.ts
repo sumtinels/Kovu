@@ -14,7 +14,7 @@ import { resetEmulatorProject } from "./testUtils/emulator";
 describe("habits Firestore module", () => {
   beforeAll(async () => {
     process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = "demo-kovu-habits";
-    process.env.FIRESTORE_EMULATOR_HOST = "localhost:8080";
+    process.env.FIRESTORE_EMULATOR_HOST = "localhost:8088";
     await resetEmulatorProject("demo-kovu-habits");
   });
 

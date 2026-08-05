@@ -15,7 +15,7 @@ import { getUserProgress } from "./userProgress";
 
 describe("performCheckIn", () => {
   beforeAll(async () => {
-    process.env.FIRESTORE_EMULATOR_HOST = "localhost:8080";
+    process.env.FIRESTORE_EMULATOR_HOST = "localhost:8088";
 
     // The pre-existing tests below assert exact point totals and don't
     // involve boosted habits. But getOrCreateDailyBoost picks a boosted
