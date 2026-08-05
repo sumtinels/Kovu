@@ -1,5 +1,5 @@
 import { render, screen, waitFor } from "@testing-library/react";
-import DashboardPage from "./page";
+import ProgressPage from "./page";
 
 jest.mock("@/lib/firebase/client", () => ({ getFirestoreClient: jest.fn() }));
 jest.mock("@/lib/firebase/ensureAnonymousAuth", () => ({ ensureAnonymousAuth: jest.fn().mockResolvedValue(undefined) }));
@@ -29,20 +29,20 @@ jest.mock("@/lib/firestore/userProgress", () => ({
 
 describe("DashboardPage", () => {
   it("renders a mini mascot status indicator in a header strip above the milestones", async () => {
-    render(<DashboardPage />);
+    render(<ProgressPage />);
     const sprite = await screen.findByTestId("mascot-sprite");
     const heading = screen.getByText("Milestones");
     expect(sprite.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("passes the neglected category to the mascot as a badge", async () => {
-    render(<DashboardPage />);
+    render(<ProgressPage />);
     const badge = await screen.findByTestId("neglected-category-badge");
     expect(badge).toHaveAttribute("data-category", "learning");
   });
 
   it("derives the mascot's stage and mood from real progress and habit data, not hardcoded values", async () => {
-    render(<DashboardPage />);
+    render(<ProgressPage />);
     await waitFor(() => {
       expect(screen.getByTestId("mascot-sprite")).toHaveAttribute("data-stage", "young_lion");
     });
@@ -50,7 +50,7 @@ describe("DashboardPage", () => {
   });
 
   it("links to one-off tasks, now that Tasks is off the main nav", () => {
-    render(<DashboardPage />);
+    render(<ProgressPage />);
     expect(screen.getByRole("link", { name: /one-off tasks/i })).toHaveAttribute("href", "/tasks");
   });
 });

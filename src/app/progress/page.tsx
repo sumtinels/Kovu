@@ -13,7 +13,7 @@ import { computeMilestoneProgress } from "@/lib/gamification/milestones";
 import { neglectedCategory, stageForLevel, moodForHabits } from "@/lib/mascot/mascotState";
 import type { Habit, HabitCheckIn, Milestone, UserProgress } from "@/lib/types";
 
-export default function DashboardPage() {
+export default function ProgressPage() {
   const [checkIns, setCheckIns] = useState<HabitCheckIn[]>([]);
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [habitsById, setHabitsById] = useState<Record<string, Habit>>({});
