@@ -1060,8 +1060,11 @@ describe("DashboardPage (Quests)", () => {
     fireEvent.click(headers[0]); // Morning Ritual
     expect(await screen.findByText("Drink water")).toBeInTheDocument();
 
-    fireEvent.click(headers[1]); // Train Body (no habits, disabled — stays collapsed)
-    expect(screen.queryByText("Drink water")).not.toBeInTheDocument();
+    // Train Body has zero habits, so its header is a disabled button — clicking
+    // it is a true no-op: it must not fire onToggle, so Morning Ritual (already
+    // expanded) stays expanded and "Drink water" stays visible.
+    fireEvent.click(headers[1]);
+    expect(screen.getByText("Drink water")).toBeInTheDocument();
   });
 });
 ```
