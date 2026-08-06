@@ -9,6 +9,9 @@ jest.mock("@/lib/firestore/checkInFlow", () => ({
   performCheckIn: jest.fn().mockResolvedValue(undefined),
   performCheckOut: jest.fn().mockResolvedValue(undefined),
 }));
+jest.mock("@/lib/appDate", () => ({
+  getCurrentAppDate: jest.fn(() => "2026-01-01"),
+}));
 
 const HABITS = [
   {
@@ -39,18 +42,23 @@ const HABITS = [
   },
 ];
 
+const CHECK_INS = [
+  { id: "c1", habitId: "a", date: "2026-01-01", completed: true },
+  { id: "c2", habitId: "b", date: "2020-01-01", completed: true }, // not today — must be excluded
+];
+
 jest.mock("firebase/firestore", () => ({
   collection: jest.fn((_db: unknown, name: string) => name),
-  query: jest.fn((name: string) => name),
-  where: jest.fn(),
-  getDocs: jest.fn((name: string) => {
-    if (name === "habits") {
+  query: jest.fn((name: string, filter: { field: string; value: unknown }) => ({ name, filter })),
+  where: jest.fn((field: string, _op: string, value: unknown) => ({ field, value })),
+  getDocs: jest.fn((target: string | { name: string; filter: { field: string; value: unknown } }) => {
+    if (target === "habits") {
       return Promise.resolve({ docs: HABITS.map((h) => ({ data: () => h })) });
     }
-    if (name === "checkIns") {
-      return Promise.resolve({
-        docs: [{ data: () => ({ id: "c1", habitId: "a", date: "2026-01-01", completed: true }) }],
-      });
+    if (typeof target === "object" && target.name === "checkIns") {
+      const { field, value } = target.filter;
+      const matches = CHECK_INS.filter((c) => (c as unknown as Record<string, unknown>)[field] === value);
+      return Promise.resolve({ docs: matches.map((c) => ({ data: () => c })) });
     }
     return Promise.resolve({ docs: [] });
   }),
@@ -67,6 +75,15 @@ describe("DashboardPage (Quests)", () => {
   it("shows the checked-in/total ratio for a quest with habits", async () => {
     render(<DashboardPage />);
     await waitFor(() => expect(screen.getByText("1/2")).toBeInTheDocument());
+  });
+
+  it("excludes check-ins from other dates when computing today's ratio", async () => {
+    // habit "b" has a check-in dated 2020-01-01, not today (2026-01-01) — if the
+    // `where("date", "==", today)` filter weren't actually applied, this would
+    // count as checked in and the ratio would read 2/2 instead of 1/2.
+    render(<DashboardPage />);
+    await waitFor(() => expect(screen.getByText("1/2")).toBeInTheDocument());
+    expect(screen.queryByText("2/2")).not.toBeInTheDocument();
   });
 
   it("expands a quest's habits on click, and collapses when another is opened", async () => {

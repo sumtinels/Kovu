@@ -27,6 +27,7 @@ describe("BottomNav", () => {
     expect(screen.getByRole("link", { name: /habits/i })).toHaveAttribute("href", "/habits");
     expect(screen.getByRole("link", { name: /progress/i })).toHaveAttribute("href", "/progress");
     expect(screen.getByRole("link", { name: /dashboard/i })).toHaveAttribute("href", "/dashboard");
+    expect(screen.getByRole("link", { name: /kovu/i })).toHaveAttribute("href", "/kovu");
     expect(screen.getByRole("link", { name: /profile/i })).toHaveAttribute("href", "/profile");
     expect(screen.getByRole("link", { name: /settings/i })).toHaveAttribute("href", "/settings");
   });
